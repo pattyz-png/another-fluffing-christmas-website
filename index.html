@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Another Fluffing Christmas</title>
-<meta name="claude:search" content="An animated Christmas card that opens with a tap, then shows Bowie the cat and Winston the dog, cut out from real photos and wearing holiday hats, dancing to carols in a cosy living room by a fireplace and a lit tree. Viewers pick a song and a dance move, change the tempo, toss treats, swap hats and drag the pets around. Below, two Christmas games: Snow Dash, an endless runner, and Present Catch, played as either pet. Like a dancing holiday e-card or greeting card.">
+<meta name="claude:search" content="An animated Christmas card that opens with a tap, then shows Bowie the cat and Winston the dog, cut out from real photos and wearing holiday hats, dancing to carols in a cosy living room by a fireplace and a lit tree. Viewers pick a song and a dance move, change the tempo, toss treats, swap hats and drag the pets around. The pets talk with their own voices, a sleigh ride over a map of Georgia plays after the card, and a Disco party mode turns the room into a winter disco where they breakdance. Below, two Christmas games: Snow Dash, an endless runner, and Present Catch, played as either pet. Like a dancing holiday e-card or greeting card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -93,7 +93,8 @@ canvas.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 #bowie .hat{left:28%;top:-11%;width:46%;height:32%;rotate:-6deg}
 #winston .hat{left:51%;top:-17%;width:40%;height:30%;rotate:12deg}
 .name{position:absolute;left:50%;bottom:-32px;translate:-50% 0;background:var(--gold);color:#3a1a00;font-weight:800;font-size:15px;padding:1px 12px;border-radius:999px;white-space:nowrap}
-.bubble{position:absolute;right:-6%;top:-4%;background:#fff;color:#222;font-weight:800;font-size:20px;padding:4px 14px;border-radius:18px;opacity:0;scale:.5;transition:.2s;pointer-events:none;white-space:nowrap;z-index:5}
+.bubble{position:absolute;left:50%;bottom:calc(100% + 58px);translate:-50% 0;width:max-content;max-width:calc(250px / var(--k,1));background:#fff;color:#222;font-weight:800;font-size:calc(17px / var(--k,1));line-height:1.3;text-align:center;padding:.45em .8em;border-radius:16px;box-shadow:0 6px 14px #0005;opacity:0;scale:.6;transform-origin:50% 100%;transition:opacity .2s,scale .2s;pointer-events:none;z-index:5}
+.bubble::after{content:"";position:absolute;left:50%;top:100%;translate:-50% 0;border:10px solid #0000;border-top-color:#fff}
 .bubble.on{opacity:1;scale:1}
 .fly{position:absolute;z-index:420;pointer-events:none;width:52px;left:0;top:0}
 
@@ -161,8 +162,88 @@ footer button{background:#0003;border-color:#fff6}
 .gover button{background:var(--gold);color:#3a1a00;border-color:var(--gold);font-size:18px;padding:10px 30px;margin-top:6px}
 .ghelp{text-align:center;color:#b9c7e0;font-size:15px;margin:0}
 .navlink{display:inline-block;margin:8px 0 0 8px;background:#0003;color:var(--snow);border:2px solid #fff6;border-radius:999px;padding:1px 14px;font-weight:800;font-size:15px;text-decoration:none}
+/* ---------- talking ---------- */
+.dancer.talking .pet{animation:yap .14s ease-in-out infinite alternate}
+.pet{transform-origin:50% 100%}
+@keyframes yap{to{transform:scale(1.03,.965)}}
+
+/* ---------- breakdance ---------- */
+[data-move=breakdance].playing .bob{animation:breakdance calc(var(--b)*16) ease-in-out infinite;transform-origin:50% 60%}
+[data-move=breakdance].playing #winston .bob{animation-delay:calc(var(--b)*-8)}
+@keyframes breakdance{
+0%{transform:translateX(0) translateY(0) rotate(0deg) rotateY(0deg) scale(1)}
+5%,15%{transform:translateX(-14px) translateY(-12px) rotate(-6deg) rotateY(0deg) scale(1)}
+10%,20%{transform:translateX(14px) translateY(0) rotate(6deg) rotateY(0deg) scale(1)}
+25%{transform:translateX(0) translateY(10px) rotate(-90deg) rotateY(0deg) scale(.95)}
+37%{transform:translateX(0) translateY(10px) rotate(-90deg) rotateY(360deg) scale(.95)}
+49%{transform:translateX(0) translateY(10px) rotate(-90deg) rotateY(720deg) scale(.95)}
+55%{transform:translateX(0) translateY(-56px) rotate(-180deg) rotateY(720deg) scale(1)}
+62%{transform:translateX(0) translateY(-56px) rotate(-180deg) rotateY(1080deg) scale(1)}
+69%{transform:translateX(0) translateY(-56px) rotate(-180deg) rotateY(1440deg) scale(1)}
+75%{transform:translateX(0) translateY(-56px) rotate(-180deg) rotateY(1800deg) scale(1)}
+82%{transform:translateX(0) translateY(0) rotate(-360deg) rotateY(1800deg) scale(1)}
+88%,96%{transform:translateX(10px) translateY(-8px) rotate(-385deg) rotateY(1800deg) scale(1.05)}
+100%{transform:translateX(0) translateY(0) rotate(-360deg) rotateY(1800deg) scale(1)}}
+
+/* ---------- winter disco ---------- */
+.dfx{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s;z-index:4}
+.stage.disco .dfx{opacity:1}
+.stage .wall,.stage .floor{transition:background .8s,filter .8s}
+.stage.disco .wall{background:radial-gradient(ellipse at 50% 0%,#3b1a7a,#0b0626 70%)}
+.stage.disco .floor{background:#0c0820;border-top-color:#9fe3ff;box-shadow:0 -2px 18px #7fd4ff}
+.stage.disco .rug,.stage.disco .glow{opacity:0}
+.rug{transition:opacity .8s}
+.stage.disco .window{background:linear-gradient(#030418,#140c40)}
+.stage.disco .garland{animation:hue 2s linear infinite}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+.stage.disco .tree{filter:drop-shadow(0 0 16px #7fd4ff) drop-shadow(0 10px 12px #0008)}
+.stage.disco .pet{filter:drop-shadow(0 0 8px #d07bff) drop-shadow(0 4px 6px #0006)}
+.aurora{position:absolute;inset:0 0 45% 0;background:linear-gradient(100deg,#0000 5%,#3cffb466 28%,#7a5cff55 50%,#ff5cd866 72%,#0000 95%);filter:blur(34px);animation:aur 6s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translateX(8%) scaleY(1.2)}}
+.tiles{position:absolute;inset:auto 0 0 0;height:30%;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(3,1fr);gap:3px;padding:3px}
+.tiles i{border-radius:3px;background:#222;opacity:.75;transition:background .12s;box-shadow:inset 0 0 14px #fff5}
+.beam{position:absolute;top:-6%;width:34%;height:120%;transform-origin:50% 0;clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);background:linear-gradient(var(--c),#0000 85%);opacity:.32;mix-blend-mode:screen;animation:beam 3.6s ease-in-out infinite alternate}
+.beam.b1{left:-4%;--c:#ff3cac}.beam.b2{left:33%;--c:#3cd2ff;animation-duration:2.8s;animation-direction:alternate-reverse}.beam.b3{left:70%;--c:#b6ff3c;animation-duration:4.2s}
+@keyframes beam{from{rotate:-28deg}to{rotate:28deg}}
+.spots{position:absolute;inset:-60%;background-image:radial-gradient(circle,#fff 0 2px,#0000 3px),radial-gradient(circle,#7af 0 2.5px,#0000 3.5px),radial-gradient(circle,#f7c 0 2.5px,#0000 3.5px);background-size:90px 70px,130px 110px,170px 90px;animation:spots 16s linear infinite;opacity:.55;mix-blend-mode:screen;transition:opacity .1s}
+.stage.pulse .spots{opacity:1}
+@keyframes spots{to{rotate:360deg}}
+.ball{position:absolute;left:50%;top:-160px;translate:-50% 0;width:clamp(64px,10vw,100px);aspect-ratio:1;border-radius:50%;z-index:6;transition:top 1.2s cubic-bezier(.3,1.4,.5,1);
+ background:radial-gradient(circle at 32% 28%,#fff 0 5%,#0000 26%),repeating-linear-gradient(0deg,#0006 0 2px,#0000 2px 9px),repeating-linear-gradient(90deg,#0006 0 2px,#0000 2px 9px),radial-gradient(circle at 45% 40%,#f4f7ff,#8d96b2 65%,#3d4260);
+ background-size:auto,auto,36px 100%,auto;animation:ballspin 2.4s linear infinite;box-shadow:0 0 40px #b8d8ff99}
+.ball::before{content:"";position:absolute;bottom:100%;left:50%;width:2px;height:240px;background:#cfd6e6}
+.stage.disco .ball{top:78px}
+@keyframes ballspin{to{background-position:0 0,0 0,36px 0,0 0}}
+.icicles{position:absolute;top:0;left:0;right:0;height:42px;z-index:5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='42'%3E%3Cpath d='M0 0h60v6l-6 4-4 28-4-28-8 4-3 16-3-16-8 6-5 24-5-24-8 4-2 10-2-10-6-4z' fill='%23e6f6ff'/%3E%3C/svg%3E") repeat-x;filter:drop-shadow(0 2px 6px #9fe3ff)}
+#disco{background:linear-gradient(90deg,#ff3cac,#784ba0,#2b86c5);border-color:#fff8}
+#disco[aria-pressed=true]{color:#fff;background:linear-gradient(90deg,#2b86c5,#784ba0,#ff3cac);border-color:#fff}
+
+/* ---------- sleigh intro ---------- */
+.intro{position:fixed;inset:0;z-index:990;background:radial-gradient(ellipse at 50% 0%,#1d3466,#060c22 70%);overflow:hidden;display:none}
+.intro.on{display:block}
+.intro.gone{opacity:0;transition:opacity .9s;pointer-events:none}
+.intro .cap{position:absolute;top:3.5%;left:0;right:0;text-align:center;font-family:"Mountains of Christmas",Georgia,serif;font-weight:700;font-size:clamp(28px,6vw,50px);line-height:1.05;color:var(--snow);text-shadow:0 3px 12px #000;padding:0 16px;transition:opacity .4s}
+.intro .skip{position:absolute;right:16px;bottom:16px;background:#0006;border-color:#fff6;z-index:5}
+.intro .moonI{position:absolute;right:8%;top:12%;width:clamp(50px,9vw,90px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fffbe8,#e4d9a8);box-shadow:0 0 50px #fff6d6aa}
+.cloud{position:absolute;height:40px;border-radius:40px;background:#c9d6ff22;filter:blur(6px);animation:cl 14s linear infinite}
+@keyframes cl{from{transform:translateX(110vw)}to{transform:translateX(-40vw)}}
+.gamap{position:absolute;left:50%;top:57%;translate:-50% -50%;width:min(86vw,calc(74vh*420/480));aspect-ratio:420/480}
+.gamap>svg{width:100%;height:100%;overflow:visible;display:block}
+.city circle{fill:#ffd76b;transition:r .3s}
+.city text{fill:#e9f0ff;font:700 15px Nunito,sans-serif;opacity:.55;transition:opacity .3s}
+.city.lit circle{filter:drop-shadow(0 0 8px #ffd76b)}
+.city.lit text{opacity:1}
+.sleigh{position:absolute;left:0;top:0;width:clamp(170px,40vw,300px);translate:-50% -70%;z-index:3;filter:drop-shadow(0 12px 14px #000b)}
+.sleigh .lay{position:absolute;inset:0;width:100%;height:100%}
+.sleigh .box{position:relative;width:100%;aspect-ratio:2/1}
+.sleigh .sp{position:absolute}
+.sleigh .sp img{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block}
+.sleigh .sp .hat{position:absolute}
+.deer{animation:gallop .45s ease-in-out infinite alternate}
+@keyframes gallop{to{transform:translateY(-5px) rotate(-3deg)}}
+.spk{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 10px #ffd76b;pointer-events:none;z-index:2}
 @media(max-width:600px){.lab{width:100%}.tally{margin-left:0}}
-@media(prefers-reduced-motion:reduce){.bob,.travel,.flame,.twk,.glow,.tap{animation:none!important}.cover{transition-duration:.01s}}
+@media(prefers-reduced-motion:reduce){.pet,.beam,.spots,.ball,.aurora,.deer,.cloud,.bob,.travel,.flame,.twk,.glow,.tap{animation:none!important}.cover{transition-duration:.01s}}
 </style>
 </head>
 <body>
@@ -186,6 +267,42 @@ footer button{background:#0003;border-color:#fff6}
     </div>
   </div>
   <div class="cardmsg" id="cardmsg">Tuning the sleigh bells…</div>
+</div>
+
+<div class="intro" id="intro" aria-label="Sleigh ride over Georgia">
+  <div class="moonI"></div>
+  <div class="cloud" style="top:20%;width:180px"></div><div class="cloud" style="top:34%;width:260px;animation-delay:-6s;animation-duration:18s"></div><div class="cloud" style="top:12%;width:120px;animation-delay:-10s"></div>
+  <div class="cap" id="icap">All aboard, Bowie and Winston!</div>
+  <div class="gamap" id="gamap">
+    <svg viewBox="0 0 420 480" id="gasvg"></svg>
+    <div class="sleigh" id="sleigh">
+      <div class="box">
+        <svg class="lay" viewBox="0 0 300 150">
+          <g class="deer">
+            <path d="M152 86 L214 84" stroke="#f2c14e" stroke-width="3"/>
+            <ellipse cx="238" cy="86" rx="34" ry="15" fill="#8b5a2b"/>
+            <path d="M262 80 L276 56" stroke="#8b5a2b" stroke-width="12" stroke-linecap="round"/>
+            <ellipse cx="282" cy="52" rx="14" ry="9" fill="#8b5a2b"/>
+            <circle cx="295" cy="54" r="5" fill="#ff3b3b" style="filter:drop-shadow(0 0 5px #ff3b3b)"/>
+            <circle cx="284" cy="49" r="2" fill="#111"/>
+            <path d="M276 44 L268 26 L260 22 M268 26 L272 16 M282 44 L284 24 L292 18 M284 24 L278 14" stroke="#6b4420" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M212 96 L200 118 M222 98 L218 122 M254 98 L268 118 M262 94 L282 112" stroke="#6b4420" stroke-width="6" stroke-linecap="round"/>
+            <path d="M216 78 Q236 72 258 78" stroke="#b80f2a" stroke-width="5" fill="none"/>
+          </g>
+          <path d="M8 76 Q2 30 32 32 L42 34 L42 82Z" fill="#8e0a20"/>
+        </svg>
+        <div class="sp" style="left:7%;bottom:42%;width:19%;height:50%"><img src="bowie-cut.webp" alt=""><div class="hat" style="left:28%;top:-11%;width:46%;height:32%;rotate:-6deg"></div></div>
+        <div class="sp" style="left:25%;bottom:42%;width:21%;height:46%"><img src="winston-cut.webp" alt=""><div class="hat" style="left:51%;top:-17%;width:40%;height:30%;rotate:12deg"></div></div>
+        <svg class="lay" viewBox="0 0 300 150">
+          <path d="M10 70 Q8 114 40 114 L128 114 Q152 114 154 84 L152 64 Q142 80 120 80 L32 80 Q20 80 18 64 Z" fill="#c8142f" stroke="#f2c14e" stroke-width="4"/>
+          <path d="M40 114 L44 128 M112 114 L108 128" stroke="#f2c14e" stroke-width="4"/>
+          <path d="M0 130 L136 130 Q164 130 164 108" stroke="#f2c14e" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M40 96 q20 -12 40 0 q20 12 40 0" stroke="#f2c14e" stroke-width="3" fill="none"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <button class="skip" id="skip">Skip</button>
 </div>
 
 <header>
@@ -253,6 +370,8 @@ footer button{background:#0003;border-color:#fff6}
     <div class="name">Winston</div>
   </div>
 
+  <div class="dfx" aria-hidden="true"><div class="aurora"></div><div class="tiles" id="tiles"></div><div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="spots"></div><div class="icicles"></div></div>
+  <div class="ball" aria-hidden="true"></div>
   <div class="vignette"></div>
   <canvas class="snow" id="snow"></canvas>
 </section>
@@ -279,6 +398,9 @@ footer button{background:#0003;border-color:#fff6}
       <button class="act" id="treat">Toss a treat</button>
       <button class="act" id="hats">Swap hats</button>
       <button class="act" id="flurry">Let it snow</button>
+      <button id="disco" aria-pressed="false">Disco party</button>
+      <button id="voiceBtn" aria-pressed="true">Voices on</button>
+      <button id="chatBtn" aria-pressed="true">Chatter on</button>
       <span class="tally" id="tally"></span>
     </div>
   </div>
@@ -353,7 +475,8 @@ const HATS=[
 `<svg viewBox="0 0 120 100"><g stroke="#7a4a22" stroke-width="8" stroke-linecap="round" fill="none"><path d="M34 86 L24 40 L8 22 M24 40 L32 14 M26 58 L8 50"/><path d="M86 86 L96 40 L112 22 M96 40 L88 14 M94 58 L112 50"/></g><g stroke="#a3703f" stroke-width="3" stroke-linecap="round" fill="none"><path d="M34 86 L24 40 L8 22 M24 40 L32 14"/><path d="M86 86 L96 40 L112 22 M96 40 L88 14"/></g><path d="M14 92 Q60 72 106 92" stroke="#b80f2a" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="60" cy="81" r="7" fill="#f2c14e"/></svg>`];
 const dancers={bowie:{el:$('#bowie'),hat:0,x:38,y:10,sound:'meow',treat:'fish',hx:.5,hy:.35},winston:{el:$('#winston'),hat:2,x:63,y:7,sound:'woof',treat:'bone',hx:.72,hy:.3}};
 function place(d){d.el.style.left=d.x+'%';d.el.style.bottom=d.y+'%';d.el.style.zIndex=200-Math.round(d.y*2);}
-function dress(d){d.el.querySelector('.hat').innerHTML=HATS[d.hat];}
+let hatN=0;const hatHTML=i=>{const n=++hatN;return HATS[i].replace(/id="(\w+)"/g,`id="$1h${n}"`).replace(/url\(#(\w+)\)/g,`url(#$1h${n})`)};
+function dress(d){d.el.querySelector('.hat').innerHTML=hatHTML(d.hat);}
 Object.values(dancers).forEach(d=>{place(d);dress(d)});
 function scaleDancers(){stage.style.setProperty('--k',Math.max(.55,Math.min(1.1,stage.clientWidth/950)).toFixed(3));}
 
@@ -380,7 +503,7 @@ const SONGS=[
 SONGS.forEach(s=>{
  s.beats=[];let t=0;
  for(const[n,d]of parse(s.mel)){if(n!=='R')(s.beats[Math.floor(t)]??=[]).push({o:t-Math.floor(t),m:midi(n),d});t+=d}
- s.len=t;s.spb=60/s.bpm;s.chords=[];t=0;
+ s.len=t;s.spb=60/s.bpm;s.dspb=60/124;s.chords=[];t=0;
  for(const[c,d]of parse(s.ch)){for(let i=0;i<d;i++)s.chords[t+i]=c;t+=d}
 });
 
@@ -405,14 +528,22 @@ function wav(buf){const d=buf.getChannelData(0),n=d.length,ab=new ArrayBuffer(44
  v.setUint32(24,buf.sampleRate,true);v.setUint32(28,buf.sampleRate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
  for(let i=0;i<n;i++){const x=Math.max(-1,Math.min(1,d[i]));v.setInt16(44+i*2,x<0?x*32768:x*32767,true)}
  return URL.createObjectURL(new Blob([ab],{type:'audio/wav'}))}
-async function renderSong(s){
- const dur=s.len*s.spb,ctx=new OAC(1,Math.ceil(dur*SR),SR),S=synth(ctx);
+async function renderSong(s,dz){
+ const spb=dz?s.dspb:s.spb,dur=s.len*spb,ctx=new OAC(1,Math.ceil(dur*SR),SR),S=synth(ctx);
  for(let b=0;b<s.len;b++){
-  const t=b*s.spb,spb=s.spb,inBar=((b-s.pick)%s.meter+s.meter)%s.meter,down=inBar===0;
+  const t=b*spb,inBar=((b-s.pick)%s.meter+s.meter)%s.meter,down=inBar===0,c=s.chords[b];
+  if(dz){
+   S.tone(160,t,.2,'sine',.7,45);if(b%2)S.hiss(t,.16,.28,'bandpass',1500,.7);
+   S.hiss(t+spb/2,.18,.14,'highpass',6500);S.hiss(t+spb/4,.04,.05,'highpass',9000);S.hiss(t+spb*.75,.04,.05,'highpass',9000);
+   if(c&&c!=='R'){const n=chordNotes(c);
+    [0,1].forEach(k=>{S.tone(hz(n[0]-12+k*12),t+k*spb/2,spb*.42,'sawtooth',.1);S.tone(hz(n[0]-12+k*12),t+k*spb/2,spb*.42,'triangle',.26)});
+    n.forEach(m=>S.tone(hz(m+12),t+spb/2,spb*.22,'sawtooth',.025))}
+   for(const e of s.beats[b]||[]){const tt=t+e.o*spb,f=hz(e.m),d=Math.max(.12,e.d*spb*.9);
+    S.tone(f,tt,d,'sawtooth',.045);S.tone(f*1.006,tt,d,'square',.035);S.tone(f*2,tt,.3,'sine',.05)}
+   continue}
   if(down||(s.meter===4&&inBar===2))S.tone(150,t,.22,'sine',.55,40);
   if(s.meter===4?inBar%2===1:inBar>0)S.hiss(t,.12,.18,'bandpass',1900,.8);
   S.hiss(t,.07,.09,'highpass',7000);S.hiss(t+spb/2,.07,.07,'highpass',7500);
-  const c=s.chords[b];
   if(c&&c!=='R'){const n=chordNotes(c);
    S.tone(hz((down||inBar===2?n[0]:n[2])-12),t,spb*.85,'triangle',.34);
    if(!down)n.forEach(m=>S.tone(hz(m+12),t,spb*.35,'sine',.045));}
@@ -433,13 +564,15 @@ const ready=(async()=>{
  FX.ding=await renderFx(.6,S=>{S.tone(1320,0,.4,'sine',.25);S.tone(1760,.08,.4,'sine',.2)});
  FX.whoosh=await renderFx(.4,S=>{S.tone(880,0,.3,'sine',.2,1760)});
 })();
+const discoReady=ready.then(async()=>{for(const s of SONGS)s.durl=await renderSong(s,true)});
 function fx(name){if(!FX[name])return;const a=new Audio(FX[name]);a.volume=$('#vol').value/100;a.play().catch(()=>{})}
 
-let playing=false,songI=0,tempo=1,move='bop',auto=false,lastBeat=-1,bars=0;
+let disco=false,playing=false,songI=0,tempo=1,move='bop',auto=false,lastBeat=-1,bars=0;
 music.volume=.8;
-function setBeatVar(){stage.style.setProperty('--b',(SONGS[songI].spb/tempo).toFixed(3)+'s')}
+const curSpb=()=>disco?SONGS[songI].dspb:SONGS[songI].spb;
+function setBeatVar(){stage.style.setProperty('--b',(curSpb()/tempo).toFixed(3)+'s')}
 function restartAnims(){stage.classList.remove('playing');void stage.offsetWidth;if(playing)stage.classList.add('playing')}
-function loadSong(){music.src=SONGS[songI].url;music.playbackRate=tempo;try{music.preservesPitch=true;music.webkitPreservesPitch=true}catch(e){}}
+function loadSong(){music.src=(disco&&SONGS[songI].durl)||SONGS[songI].url;music.playbackRate=tempo;try{music.preservesPitch=true;music.webkitPreservesPitch=true}catch(e){}}
 function start(){
  if(!SONGS[songI].url){$('#play').textContent='Loading…';ready.then(()=>{$('#play').textContent='Play music'});return}
  if(!music.src)loadSong();
@@ -455,8 +588,8 @@ $('#play').onclick=()=>playing?stop():start();
 
 const star=$('#star');
 function frame(){
- if(playing&&!music.paused){const s=SONGS[songI],b=Math.floor(music.currentTime/s.spb);
-  if(b!==lastBeat){lastBeat=b;const down=((b-s.pick)%s.meter+s.meter)%s.meter===0;flash();
+ if(playing&&!music.paused){const s=SONGS[songI],b=Math.floor(music.currentTime/curSpb());
+  if(b!==lastBeat){lastBeat=b;const down=((b-s.pick)%s.meter+s.meter)%s.meter===0;flash();discoBeat();
    star.style.transform=down?'scale(1.35)':'scale(1.12)';setTimeout(()=>star.style.transform='',120);
    if(down){bars++;if(auto&&bars%4===0){const o=MOVES.filter(m=>m!==move);setMove(o[Math.floor(Math.random()*o.length)])}}}}
  requestAnimationFrame(frame)}
@@ -465,9 +598,9 @@ requestAnimationFrame(frame);
 const songsEl=$('#songs');
 songsEl.innerHTML=SONGS.map((s,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${s.name}</button>`).join('');
 songsEl.onclick=e=>{const b=e.target.closest('button');if(!b||!SONGS[+b.dataset.i].url)return;songI=+b.dataset.i;
- songsEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));loadSong();start()};
+ songsEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));loadSong();start();line(Math.random()<.5?'bowie':'winston','song')};
 
-const MOVES=['bop','twist','hop','spin','conga','shimmy','sway'];
+const MOVES=['bop','twist','hop','spin','conga','shimmy','sway','breakdance'];
 const movesEl=$('#moves');
 movesEl.innerHTML=MOVES.map(m=>`<button data-m="${m}" aria-pressed="${m==='bop'}">${m[0].toUpperCase()+m.slice(1)}</button>`).join('')+`<button data-m="auto" aria-pressed="false">Auto mix</button>`;
 function setMove(m){move=m;stage.dataset.move=m;movesEl.querySelectorAll('button').forEach(x=>{if(x.dataset.m!=='auto')x.setAttribute('aria-pressed',x.dataset.m===m)});restartAnims()}
@@ -480,8 +613,63 @@ $('#tempo').onchange=()=>{if(playing)restartAnims()};
 $('#vol').oninput=e=>{music.volume=e.target.value/100};
 
 /* tricks */
-function say(d){const b=d.el.querySelector('.bubble');b.classList.add('on');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('on'),1100)}
-function trick(d){fx(d.sound);say(d);if(reduce)return;
+/* ---------- talking ---------- */
+Object.entries(dancers).forEach(([k,d])=>d.id=k);
+const LINES={
+ bowie:["I'm only dancing because there are treats involved.","This hat is staying on. For now.","Is that tree for climbing? Asking for a friend.","Fa la la la la. Meow.","I knocked one ornament off the tree. Just one. Okay, three.","Winston, you're on my tail.","All I want for Christmas is the box.","Five stars for this rug. Excellent for kneading.","Merry Christmas! Now, where's my fish?","I don't do encores. Fine. One encore.","Stop looking at me. Okay, keep looking. I'm fabulous."],
+ winston:["Best! Party! Ever!","Is it Christmas yet? How about now? Now?","I love this song! I love every song!","Did someone say treats? I heard treats.","Bowie, wanna play? Bowie? Bowie!","I've been very good this year. Mostly.","I smell ham. Somebody's cooking ham!","Merry Christmas! You're my favorite person!","Snow! I'm gonna eat all of it!","Watch this! Watch me! Are you watching?","My tail won't stop wagging. Send help."]};
+const CONVOS=[
+ [['winston','Bowie! Christmas is almost here!'],['bowie',"I know. You've told me forty times."]],
+ [['winston','Do you think Santa will bring me a ball?'],['bowie','I asked for a quieter roommate.']],
+ [['bowie','Did you eat my treat?'],['winston','What treat? I see no treat.']],
+ [['winston',"Let's do the conga!"],['bowie',"I'm a cat. I do naps."]],
+ [['bowie','Rate my dance moves.'],['winston','Ten out of ten! Eleven! A hundred!']],
+ [['winston','I hear sleigh bells!'],['bowie',"That's the music, Winston."]],
+ [['bowie',"If Santa comes down the chimney, I'm hiding."],['winston',"If Santa comes down the chimney, I'm licking his face!"]],
+ [['winston','Bowie, you look great in that hat!'],['bowie','I know.'],['winston','You look great too!'],['bowie','I said I know.']],
+ [['bowie','Why is there a tree inside the house?'],['winston',"It's Christmas! Don't eat it."],['bowie','No promises.']]];
+const REACT={
+ treat:{bowie:['Mmm, fish. Acceptable.','Another one, please. Immediately.','Finally, someone who understands me.'],winston:['A bone! Thank you thank you thank you!','Best. Bone. Ever.','More! Please! I love you!']},
+ hats:{bowie:['Who picked this hat?','I suppose this works.','I look majestic.'],winston:['I look amazing!','New hat! Best day!','Am I a reindeer now?']},
+ song:{bowie:['Finally, a classic.','Oh, I like this one.'],winston:['Ooh, I know this one!','My favorite song! Again!']},
+ crash:{bowie:['That snowman came out of nowhere.','I meant to do that.'],winston:["Ow! I'm okay! Again!","That present jumped at me!"]},
+ coal:{bowie:['Coal? I have been very good.','This is an outrage.'],winston:['Ew, coal! Not a treat!','Is coal a treat? It is not.']},
+ best:{bowie:['New high score. Naturally.','Bow to the champion.'],winston:['New high score! Treats for everyone!',"I did it! I'm the best!"]},
+ disco:{bowie:['Fine. One dance. Under the disco ball.','Watch and learn, Winston.'],winston:['Disco! I was born for this!','Look at me spin!']}};
+const pick=a=>{let i;do{i=Math.floor(Math.random()*a.length)}while(a.length>1&&i===a._l);a._l=i;return a[i]};
+let voiceOn=true,chatterOn=true;
+try{const t=JSON.parse(localStorage.getItem('fluff-talk')||'null');if(t){voiceOn=t.v!==false;chatterOn=t.c!==false}}catch(e){}
+const TTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+let voices=[];
+function loadVoices(){try{voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){voices=[]}}
+if(TTS){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+const VOICE={bowie:{pitch:1.7,rate:1.05,vi:0},winston:{pitch:.7,rate:1.15,vi:1}};
+function voiceFor(who){if(!voices.length)return null;const loc=voices.filter(v=>v.localService),l=loc.length>1?loc:voices;return l[VOICE[who].vi%l.length]}
+let lastTalk=Date.now(),pending=0,queue=Promise.resolve();
+function talk(who,text,bubble){return new Promise(res=>{const d=dancers[who],b=d.el.querySelector('.bubble');let fin=false,safe;
+ if(bubble){b.textContent=text;b.classList.add('on');d.el.classList.add('talking')}
+ const done=()=>{if(fin)return;fin=true;clearTimeout(safe);d.el.classList.remove('talking');music.volume=$('#vol').value/100;
+  setTimeout(()=>{if(!d.el.classList.contains('talking'))b.classList.remove('on')},700);lastTalk=Date.now();setTimeout(res,250)};
+ if(voiceOn&&TTS){try{const u=new SpeechSynthesisUtterance(text),v=voiceFor(who);if(v)u.voice=v;u.pitch=VOICE[who].pitch;u.rate=VOICE[who].rate;
+  u.onend=done;u.onerror=done;music.volume=Math.min(music.volume,.22);speechSynthesis.speak(u)}catch(e){}safe=setTimeout(done,2200+text.length*85)}
+ else safe=setTimeout(done,1300+text.length*55)})}
+function chat(lines,bubble=true){if(pending>1)return;pending++;
+ queue=queue.then(async()=>{for(const[w,t]of lines)await talk(w,t,bubble)}).catch(()=>{}).finally(()=>pending--)}
+function line(who,key){chat([[who,pick(key?REACT[key][who]:LINES[who])]])}
+function unlockVoice(){if(voiceOn&&TTS){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}}
+function setTalkBtns(){$('#voiceBtn').setAttribute('aria-pressed',voiceOn);$('#voiceBtn').textContent=voiceOn?'Voices on':'Voices off';
+ $('#chatBtn').setAttribute('aria-pressed',chatterOn);$('#chatBtn').textContent=chatterOn?'Chatter on':'Chatter off';
+ try{localStorage.setItem('fluff-talk',JSON.stringify({v:voiceOn,c:chatterOn}))}catch(e){}}
+$('#voiceBtn').onclick=()=>{voiceOn=!voiceOn;if(!voiceOn&&TTS)speechSynthesis.cancel();else unlockVoice();setTalkBtns()};
+$('#chatBtn').onclick=()=>{chatterOn=!chatterOn;setTalkBtns();if(chatterOn)chat(pick(CONVOS))};
+setTalkBtns();
+if(!TTS)$('#voiceBtn').hidden=true;
+let stageSeen=false;new IntersectionObserver(e=>{stageSeen=e[0].isIntersecting}).observe(stage);
+let gap=14000;
+setInterval(()=>{if(!chatterOn||!window.cardOpened||document.hidden||pending||!stageSeen)return;
+ if(Date.now()-lastTalk>gap){gap=14000+Math.random()*10000;chat(pick(CONVOS))}},1000);
+
+function trick(d){fx(d.sound);setTimeout(()=>line(d.id),300);if(reduce)return;
  const k=d.sound==='meow'
   ?[{transform:'translateY(0) rotate(0)'},{transform:'translateY(-100px) rotate(-180deg)',offset:.5},{transform:'translateY(0) rotate(-360deg)'}]
   :[{transform:'translateY(0) rotateY(0)'},{transform:'translateY(-80px) rotateY(180deg)',offset:.5},{transform:'translateY(0) rotateY(360deg)'}];
@@ -514,16 +702,16 @@ $('#treat').onclick=()=>{const id=turn++%2?'winston':'bowie',d=dancers[id],s=sta
  const t=document.createElement('div');t.className='fly';t.innerHTML=TREAT[d.treat];stage.appendChild(t);
  const x0=Math.random()*s.width,[hx,hy]=headPt(d),tx=hx-26,ty=hy;fx('whoosh');
  t.animate([{transform:`translate(${x0}px,-40px) rotate(0)`},{transform:`translate(${(x0+tx)/2}px,${Math.min(ty,s.height*.15)}px) rotate(360deg)`,offset:.5},{transform:`translate(${tx}px,${ty}px) rotate(720deg) scale(.6)`}],{duration:reduce?200:900,easing:'ease-in'}).onfinish=()=>{
-  t.remove();tally[id]++;showTally();hearts(d);fx(d.sound);say(d);
+  t.remove();tally[id]++;showTally();hearts(d);fx(d.sound);line(id,'treat');
   if(!reduce)d.el.querySelector('.trick').animate([{transform:'translateY(0)'},{transform:'translateY(-40px)'},{transform:'translateY(0)'}],{duration:400,easing:'ease-out'})}};
-$('#hats').onclick=()=>{Object.values(dancers).forEach(d=>{d.hat=(d.hat+1)%HATS.length;dress(d)});fx('ding')};
+$('#hats').onclick=()=>{Object.values(dancers).forEach(d=>{d.hat=(d.hat+1)%HATS.length;dress(d)});fx('ding');chat([['winston',pick(REACT.hats.winston)],['bowie',pick(REACT.hats.bowie)]])};
 
 /* snow */
 const cv=$('#snow'),cx=cv.getContext('2d');let flakes=[],W=0,H=0;
 function sizeSnow(){const dpr=devicePixelRatio||1;W=stage.clientWidth;H=stage.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);if(reduce)drawSnow()}
 function flake(x,y,burst){return{x,y,r:1+Math.random()*2.6,vx:burst?(Math.random()-.5)*3:(Math.random()-.5)*.3,vy:burst?-Math.random()*2.5:.4+Math.random()*.8,t:.35+Math.random()*1.1,p:Math.random()*6}}
 for(let i=0;i<110;i++)flakes.push(flake(Math.random()*1200,Math.random()*500));
-function drawSnow(){cx.clearRect(0,0,W,H);cx.fillStyle='#fff';cx.globalAlpha=.85;for(const f of flakes){cx.beginPath();cx.arc(f.x%(W||1),f.y,f.r,0,7);cx.fill()}}
+function drawSnow(){cx.clearRect(0,0,W,H);cx.fillStyle='#fff';cx.globalAlpha=.85;for(const f of flakes){if(disco)cx.fillStyle=`hsl(${(f.r*97+f.p*40)%360} 100% 75%)`;cx.beginPath();cx.arc(f.x%(W||1),f.y,f.r,0,7);cx.fill()}}
 function loop(){for(const f of flakes){f.p+=.02;f.x+=f.vx+Math.sin(f.p)*.3;f.vy=Math.min(f.vy+.03,f.t);f.y+=f.vy;f.vx*=.99;
   if(f.y>H+5){if(f.burst)f.dead=true;else{f.y=-5-Math.random()*60;f.x=Math.random()*W}}if(f.x<0)f.x+=W}
  flakes=flakes.filter(f=>!f.dead);drawSnow();requestAnimationFrame(loop)}
@@ -668,7 +856,8 @@ function begin(){gover.hidden=true;G.mode==='runner'?resetRunner():resetCatch();
  if(!playing&&SONGS[songI].url)start();gc.focus({preventScroll:true})}
 function crash(){G.running=false;const sc=G.mode==='runner'?runnerScore():C.score,nb=saveBest(sc),name=G.who==='bowie'?'Bowie':'Winston';
  if(G.mode==='runner')fx(G.who==='bowie'?'meow':'woof');
- showMenu(G.mode==='runner'?'Bonk!':'Out of lives!',`${name} scored ${sc}.${nb?' New best!':' Best: '+(best[bestKey()]||0)+'.'}`,'Play again')}
+ const q=pick(REACT[nb&&sc>0?'best':G.mode==='runner'?'crash':'coal'][G.who]);setTimeout(()=>chat([[G.who,q]],false),400);
+ showMenu(G.mode==='runner'?'Bonk!':'Out of lives!',`“${q}” ${name} scored ${sc}.${nb?' New best!':' Best: '+(best[bestKey()]||0)+'.'}`,'Play again')}
 $('#gstart').onclick=begin;
 $('#gmodes').onclick=e=>{const b=e.target.closest('button');if(!b)return;G.mode=b.dataset.g;$('#gmodes').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));menu()};
 $('#gwho').onclick=e=>{const b=e.target.closest('button');if(!b)return;G.who=b.dataset.w;$('#gwho').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));menu()};
@@ -685,18 +874,69 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.running)
 menu();
 }
 
+/* ---------- winter disco ---------- */
+const tiles=$('#tiles');tiles.innerHTML='<i></i>'.repeat(30);
+const TC=['#ff3cac','#3cd2ff','#b6ff3c','#ffd23c','#9b5cff','#ffffff','#3cffb4'];
+function discoBeat(){if(!disco)return;tiles.querySelectorAll('i').forEach(t=>t.style.background=Math.random()<.55?TC[Math.floor(Math.random()*TC.length)]:'#1a1336');
+ stage.classList.add('pulse');setTimeout(()=>stage.classList.remove('pulse'),110)}
+let prevMove='bop';
+async function setDisco(on){disco=on;stage.classList.toggle('disco',on);const b=$('#disco');b.setAttribute('aria-pressed',on);b.textContent=on?'Leave the disco':'Disco party';
+ if(on){prevMove=move==='breakdance'?'bop':move;auto=false;movesEl.querySelector('[data-m=auto]').setAttribute('aria-pressed','false');setMove('breakdance');discoBeat();
+  if(!SONGS[songI].durl){b.textContent='Mixing the beats…';await discoReady;b.textContent='Leave the disco'}
+  if(!disco)return;loadSong();start();setTimeout(()=>chat([['winston',pick(REACT.disco.winston)],['bowie',pick(REACT.disco.bowie)]]),700)}
+ else{setMove(prevMove);loadSong();if(playing)start()}}
+$('#disco').onclick=()=>setDisco(!disco);
+
+/* ---------- sleigh ride over Georgia ---------- */
+const GA=[[-85.61,35],[-83.11,35],[-82.75,34.8],[-82.3,34.45],[-82.05,33.95],[-81.85,33.6],[-81.45,33.15],[-81.2,32.6],[-80.88,32.08],[-81.12,31.8],[-81.3,31.4],[-81.45,30.95],[-81.45,30.7],[-82.02,30.57],[-82.04,30.36],[-82.22,30.57],[-84.86,30.71],[-85.0,31.0],[-85.12,31.6],[-85.05,32.0],[-84.95,32.4],[-85.18,32.85],[-85.6,34.0]];
+const prj=([lo,la])=>[(lo+85.75)*85,(35.1-la)*100];
+const CITIES=[['Columbus',-84.99,32.46],['Atlanta',-84.39,33.75],['Athens',-83.38,33.96],['Macon',-83.63,32.84],['Augusta',-81.97,33.47],['Savannah',-81.1,32.08]];
+{const pts=GA.map(prj).map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
+ let s=`<defs><radialGradient id="gaf" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#1f5a3d"/><stop offset="1" stop-color="#0f3324"/></radialGradient></defs>
+ <polygon points="${pts}" fill="url(#gaf)" stroke="#9fe3c0" stroke-width="3" stroke-linejoin="round" style="filter:drop-shadow(0 0 14px #5fd39a88)"/>
+ <text x="190" y="300" text-anchor="middle" fill="#ffffff22" font-family="Mountains of Christmas,Georgia,serif" font-weight="700" font-size="64">Georgia</text>`;
+ s+=CITIES.map(([n,lo,la],i)=>{const[x,y]=prj([lo,la]);const left=n==='Savannah'||n==='Augusta';return `<g class="city" id="city${i}"><circle cx="${x}" cy="${y}" r="5"/><text x="${left?x-10:x+10}" y="${y+5}" text-anchor="${left?'end':'start'}">${n}</text></g>`}).join('');
+ $('#gasvg').innerHTML=s;}
+document.querySelectorAll('.sleigh .hat').forEach(h=>h.innerHTML=hatHTML(0));
+const intro=$('#intro'),icap=$('#icap'),sleigh=$('#sleigh'),gamap=$('#gamap');
+let introTimers=[],introAnim=null,sparkT=null,introDone=null;
+function endIntro(){if(!intro.classList.contains('on')||intro.classList.contains('gone'))return;introTimers.forEach(clearTimeout);clearInterval(sparkT);if(introAnim)introAnim.cancel();
+ intro.classList.add('gone');setTimeout(()=>{intro.classList.remove('on','gone')},900);document.body.style.overflow='';if(introDone)introDone()}
+function runIntro(after){introDone=after;
+ if(reduce){after();return}
+ document.querySelectorAll('.city').forEach(c=>c.classList.remove('lit'));
+ intro.classList.add('on');icap.textContent='All aboard, Bowie and Winston!';
+ const route=[[-86.9,31.6],...CITIES.map(c=>[c[1],c[2]]),[-79.8,31.2]].map(prj).map(([x,y])=>[x/420*100,y/480*100]);
+ const segs=route.slice(1).map((p,i)=>Math.hypot(p[0]-route[i][0],p[1]-route[i][1]));const tot=segs.reduce((a,b)=>a+b,0);
+ let acc=0;const offs=[0,...segs.map(s=>(acc+=s)/tot)];
+ const D=10000;
+ introAnim=sleigh.animate(route.map(([x,y],i)=>{const nx=route[Math.min(i+1,route.length-1)],pv=route[Math.max(i-1,0)];
+  const ang=Math.max(-18,Math.min(18,Math.atan2(nx[1]-pv[1],nx[0]-pv[0])*180/Math.PI*.6));
+  return{left:x+'%',top:y+'%',rotate:ang+'deg',offset:offs[i]}}),{duration:D,easing:'linear',fill:'forwards'});
+ CITIES.forEach((c,i)=>introTimers.push(setTimeout(()=>{$('#city'+i).classList.add('lit');fx('ding');
+  if(i===1)icap.textContent='Flying across Georgia…';if(i===5)icap.textContent='Next stop: your house!'},offs[i+1]*D)));
+ introTimers.push(setTimeout(()=>chat([['winston','Hold on tight, Bowie! Next stop, Atlanta!'],['bowie','I did not agree to this.']],false),600));
+ introTimers.push(setTimeout(endIntro,D+400));
+ const mr=()=>gamap.getBoundingClientRect();
+ sparkT=setInterval(()=>{const r=sleigh.getBoundingClientRect(),m=mr(),s=document.createElement('i');s.className='spk';
+  s.style.left=(r.left-m.left+r.width*.05)+'px';s.style.top=(r.top-m.top+r.height*.85)+'px';gamap.appendChild(s);
+  s.animate([{transform:'scale(1)',opacity:1},{transform:`translate(${-20-Math.random()*20}px,${20+Math.random()*30}px) scale(.2)`,opacity:0}],{duration:1100}).onfinish=()=>s.remove()},70);
+}
+$('#skip').onclick=endIntro;
+
 /* ---------- card ---------- */
 const card=$('#card'),cover=$('#cover'),msg=$('#cardmsg');
 let opened=false;
 ready.then(()=>{msg.textContent='Sound on for the full show'}).catch(()=>{msg.textContent='Music is not supported in this browser, but the dancing still works'});
-function openCard(){if(opened)return;opened=true;
+function openCard(){if(opened)return;opened=true;unlockVoice();
  card.classList.add('open');msg.textContent='';
  if(SONGS[0].url)start();else ready.then(()=>{$('#play').textContent='Play music'});
- setTimeout(()=>{card.classList.add('gone');document.body.style.overflow=''},reduce?200:1900)}
+ setTimeout(()=>{card.classList.add('gone');runIntro(()=>{document.body.style.overflow='';window.cardOpened=true;
+  setTimeout(()=>chat([['winston','Merry Christmas! We made you a card!'],['bowie',"Oh. You're here. Merry Christmas, I suppose."]]),700)})},reduce?200:1900)}
 cover.addEventListener('click',openCard);
 cover.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard()}});
 document.body.style.overflow='hidden';
-$('#again').onclick=()=>{stop();opened=false;card.classList.remove('gone','open');msg.textContent='Sound on for the full show';document.body.style.overflow='hidden';scrollTo(0,0);cover.focus()};
+$('#again').onclick=()=>{stop();opened=false;window.cardOpened=false;if(TTS)speechSynthesis.cancel();card.classList.remove('gone','open');msg.textContent='Sound on for the full show';document.body.style.overflow='hidden';scrollTo(0,0);cover.focus()};
 }
 </script>
 </body>
