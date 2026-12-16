@@ -4,7 +4,7 @@ An interactive Christmas card starring Bowie the cat and Winston the dog.
 
 - Opens like a card, then Bowie and Winston dance to Christmas music in a cosy living room.
 - Pick a song and a dance move, change the tempo, toss treats, swap hats and drag the pets around.
-- Bowie (Boston accent) and Winston (New York accent) talk with speech bubbles and browser text-to-speech. You can chat with them, too.
+- Bowie (a dry, unimpressed cat) and Winston (an over-excited dog) talk with speech bubbles and browser text-to-speech. You can chat with them, too.
 - Decorate the tree, open presents for surprises, tap the stockings to find 12 hidden surprises, and make a personal card link (`#to-Name`).
 - After the card opens, they fly Santa's sleigh across a map of Georgia.
 - Disco party mode turns the room into a winter disco where they breakdance to disco remixes.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Another Fluffing Christmas</title>
-<meta name="claude:search" content="An animated Christmas card that opens with a tap, then shows Bowie the cat and Winston the dog, cut out from real photos and wearing holiday hats, dancing to carols in a cosy living room by a fireplace and a lit tree. Viewers pick a song and a dance move, change the tempo, toss treats, swap hats and drag the pets around. The pets talk with their own voices, a sleigh ride over a map of Georgia plays after the card, and a Disco party mode turns the room into a winter disco where they breakdance. Visitors can chat with the pets, who answer in Boston and New York accents, decorate the tree, open presents, find hidden surprises in the stockings and make a personalised card link. Below, five Christmas games played as either pet: Snow Dash, an endless runner, Present Catch, Present Stack, Snowball Fight and Memory Match. Like a dancing holiday e-card or greeting card.">
+<meta name="claude:search" content="An animated Christmas card that opens with a tap, then shows Bowie the cat and Winston the dog, cut out from real photos and wearing holiday hats, dancing to carols in a cosy living room by a fireplace and a lit tree. Viewers pick a song and a dance move, change the tempo, toss treats, swap hats and drag the pets around. The pets talk with their own voices, a sleigh ride over a map of Georgia plays after the card, and a Disco party mode turns the room into a winter disco where they breakdance. Visitors can chat with the pets, decorate the tree, open presents, find hidden surprises in the stockings and make a personalised card link. Below, five Christmas games played as either pet: Snow Dash, an endless runner, Present Catch, Present Stack, Snowball Fight and Memory Match. Like a dancing holiday e-card or greeting card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -449,7 +449,7 @@ footer input{background:#0003;border-color:#fff6;max-width:380px}
     </div>
     <div class="ask">
       <form id="askForm" class="row"><label class="lab" for="askIn">Ask them</label><input id="askIn" type="text" maxlength="140" placeholder="Say something to Bowie and Winston" autocomplete="off"><button>Send</button></form>
-      <div class="row chips" id="chips"><button type="button">Tell me a joke</button><button type="button">What do you want for Christmas?</button><button type="button">Who's the better dancer?</button><button type="button">Boston or New York?</button><button type="button">I love you!</button></div>
+      <div class="row chips" id="chips"><button type="button">Tell me a joke</button><button type="button">What do you want for Christmas?</button><button type="button">Who's the better dancer?</button><button type="button">Want to go for a walk?</button><button type="button">I love you!</button></div>
       <ul id="chatlog" aria-live="polite"></ul>
     </div>
   </div>
@@ -672,54 +672,64 @@ $('#vol').oninput=e=>{music.volume=e.target.value/100};
 /* ---------- talking ---------- */
 Object.entries(dancers).forEach(([k,d])=>d.id=k);
 const LINES={
- bowie:["I'm only dancin' 'cause theah's treats involved, kid.","This hat's stayin' on. Fah now.","Is that tree fah climbin'? Askin' fah a friend.","Fa la la la la. Wicked festive. Meow.","I knocked one ornament off the tree. One. Okay, three.","Winston, ya standin' on my tail, ya chowdahhead.","All I want fah Christmas is the box. The box is wicked awesome.","This rug? Wicked good fah kneadin'.","Merry Christmas! Now where's my fish, kid?","I don't do encores. Fine. One encore. Wicked quick.","Stop lookin' at me. Okay, keep lookin'. I'm wicked fabulous.","I'd pahk the sleigh in the yahd, but theah's no pahkin'.","Somebody get me a regulah coffee. I'm wicked tiahd."],
- winston:["Best! Pahty! Evah! I'm tellin' ya!","Is it Christmas yet? How 'bout now? Now? C'mon!","I love this song! I love every song! Fuhgeddaboudit!","Did somebody say treats? I heard treats. Don't play wit' me.","Yo, Bowie! Wanna play? Bowie? Yo!","I been very good this yeah. Mostly. Ya know.","I smell ham! Somebody's cookin' ham!","Hey, I'm dancin' heah!","Merry Christmas! Ya my favorite person, no lie!","Snow! I'm gonna eat the whole block of it!","Watch this! Ya watchin'? Ya bettah be watchin'!","My tail won't stop waggin'. Somebody call a guy.","How you doin'? Merry Christmas!"]};
+ bowie:["I'll dance, but I'm doing it ironically.","I've knocked three ornaments off the tree. It's called art.","This hat is a crime against my dignity. Keep it on.","Is that a Christmas tree, or the world's tallest cat tower?","Unwrap the present and give me the box. Keep the present.","I've judged everyone here. You passed. Barely.","At three in the morning I'll be sprinting through the house. Merry Christmas.","I see the red dot in my dreams.","Gravity check: ornaments still fall. Science continues.","I'm giving you a slow blink. That means I love you. Don't make it weird.","Tinsel is just shiny string, and string is my weakness.","If I fits, I sits. Even in the stocking.","I'm not ignoring my name. I'm simply busy being magnificent.","The sunbeam clocked out for the night. The fireplace will do.","Nine lives, and I'm spending this one on snacks.","I knead this rug. I need this rug."],
+ winston:["Best! Party! Ever! Again!","Did somebody say walk? Was it you? Say it again!","I checked the whole tree. No squirrels. You're welcome.","I love you. I love the tree. I love this rug. I love everything!","Is the mail carrier coming on Christmas? I'll be ready.","My tail has been wagging since Thanksgiving.","Belly rubs make excellent presents, just so you know.","I smell ham. I smell cookies. I smell... Santa?","I chased my tail for an hour. Almost got it!","If the vacuum comes out, I'm hiding behind Bowie.","Who's a good dog? Me! It's me!","I'm guarding the presents. Nobody gets past me. Except treats.","The snow outside smells amazing. I need to roll in it.","Watch me! Are you watching? This is my best spin!","I gave Bowie a big lick. Bowie did not love it.","Ring the doorbell again! I want to bark at it!"]};
 const CONVOS=[
- [['winston','Bowie! Christmas is almost heah!'],['bowie',"I know, kid. Ya told me fahty times."]],
- [['winston',"Ya think Santa's bringin' me a ball?"],['bowie','I asked fah a quietah roommate.']],
- [['bowie','Did you eat my treat?'],['winston',"What treat? I don't see no treat. Fuhgeddaboudit."]],
- [['winston',"Let's do the conga line!"],['bowie',"I'm a cat. I do naps. Wicked long ones."]],
- [['bowie','Rate my moves, kid.'],['winston',"Ten outta ten! Eleven! A hundred! I'm not even kiddin'!"]],
- [['winston','Yo, I hear sleigh bells!'],['bowie',"That's the music, Winston. Wicked obvious."]],
- [['bowie',"If Santa comes down the chimney, I'm hidin'."],['winston',"If Santa comes down the chimney, I'm lickin' his face!"]],
- [['winston','Bowie, ya look great in that hat!'],['bowie','I know.'],['winston','You look great too!'],['bowie','I said I know, kid.']],
- [['bowie','Why is theah a tree inside the house?'],['winston',"It's Christmas! Don't eat it!"],['bowie','No promises, kid.']],
- [['winston','Yo, Boston or New York. Which is bettah?'],['bowie','Boston. Obviously. We got the chowdah.'],['winston','We got the pizza! Fuhgeddaboudit!'],['bowie','Agree to disagree, kid.']],
- [['bowie','You tawk funny.'],['winston','ME? You dropped every R in the room!']],
- [['winston','Ay, Bowie, ya want a bagel?'],['bowie',"It's Christmas. I want fish. Wicked simple."]]];
+ [['winston','Bowie! Christmas is almost here!'],['bowie',"I know. You've announced it forty times. Today."]],
+ [['winston','Do you think Santa will bring me a ball?'],['bowie','I asked Santa for a quieter roommate.']],
+ [['bowie','Did you eat my treat?'],['winston','What treat? I see no treat.'],['bowie','Your breath smells like fish.']],
+ [['winston',"Let's do the conga!"],['bowie',"I'm a cat. I do naps. Competitive naps."]],
+ [['bowie','Rate my dance moves.'],['winston','Ten out of ten! Eleven! A hundred! Can I lick you?'],['bowie','No.']],
+ [['winston','I hear sleigh bells!'],['bowie',"That's the music, Winston."]],
+ [['bowie',"If Santa comes down the chimney, I'm hiding."],['winston',"If Santa comes down the chimney, I'm licking his face!"]],
+ [['winston','Bowie, you look great in that hat!'],['bowie','I know.'],['winston','I look great too!'],['bowie','Debatable.']],
+ [['bowie','Why is there a tree inside the house?'],['winston',"It's Christmas! Don't climb it!"],['bowie','No promises.']],
+ [['winston','Squirrel!'],['bowie',"That's an ornament."],['winston','A suspicious ornament!']],
+ [['bowie','I knocked a cookie off the counter.'],['winston','And I ate it! Teamwork!'],['bowie','We are not a team.']],
+ [['winston',"Bowie, what's your favorite carol?"],['bowie','Silent Night. Emphasis on silent.']],
+ [['winston','Can we open presents now?'],['bowie','Wait for the humans. Then we sit in the boxes.']],
+ [['bowie','The humans put a bow on my head.'],['winston',"Does that mean you're my present?"],['bowie','Absolutely not.']],
+ [['winston',"Let's leave cookies out for Santa!"],['bowie',"Let's leave Santa's cookies out for me."]],
+ [['winston','Bowie, want to play fetch?'],['bowie','I fetch nothing. Things come to me.']]];
 const REACT={
- treat:{bowie:['Mmm, fish. Wicked good.','Anothah one. Now, kid.','Finally, somebody who undahstands me.'],winston:['A bone! Thank ya thank ya thank ya!','Best bone in the five boroughs!','More! Please! I love ya!']},
- hats:{bowie:['Who picked this hat? Wicked questionable.','I suppose this works, kid.','I look wicked majestic.'],winston:["I look amazin'! Fuhgeddaboudit!",'New hat! Best day evah!','Am I a reindeah now?']},
- song:{bowie:['Finally, a classic. Wicked good.','Oh, I like this one, kid.'],winston:['Ooh, I know this one!','My favorite song! Again! Again!']},
- crash:{bowie:['That came outta nowheah.','I meant to do that, kid.'],winston:["Ow! I'm okay! Again!",'That thing jumped at me, I swear!']},
- coal:{bowie:['Coal? I been wicked good!','This is an outrage, kid.'],winston:["Ew, coal! That ain't a treat!",'Coal? Get outta heah!']},
- best:{bowie:['New high scoah. Naturally.','Wicked impressive, if I do say so.'],winston:['New high score! Treats fah everybody!',"I did it! I'm the best on the block!"]},
- done:{bowie:['Not bad, kid. Wicked not bad.',"I've seen bettah. But not much bettah."],winston:['We crushed it! Fuhgeddaboudit!','Again! Let’s go again!']},
- hit:{bowie:["Hey! That's wicked cold!",'Ya gonna pay fah that, kid.'],winston:['Ay! Right in the snout!',"Oh, it's ON now!"]},
- disco:{bowie:['Fine. One dance. Undah the disco ball.','Watch and learn, kid.'],winston:['Disco! I was born fah this!',"Look at me spin! I'm on Broadway!"]}};
+ treat:{bowie:['Fish. Finally, the respect I deserve.',"One more and I'll consider liking you.",'Acceptable offering. Continue.'],winston:['A bone! Thank you thank you thank you!',"Best. Bone. Ever. I'm burying it in the couch.","More, please! I'll sit! Look, I'm sitting!"]},
+ hats:{bowie:['Who approved this hat?','Fine. I look majestic.',"I'll wear it until I knock it off."],winston:['Do I look festive? I feel festive!','New hat! Best day ever!','Am I a reindeer now? Can I pull the sleigh?']},
+ song:{bowie:["Ah, a classic. I'll allow it.","This one's acceptable."],winston:["I know this one! I'll howl along!","My favorite song! They're all my favorite!"]},
+ crash:{bowie:['I meant to do that.',"That snowman moved. I'm filing a complaint."],winston:["Ow! I'm okay! Again!",'That present jumped at me, I swear!']},
+ coal:{bowie:["Coal? I've been mostly good.",'This is an outrage. A mild one, but still.'],winston:['Coal is not a treat. I checked.',"Ew! I'm spitting it out!"]},
+ best:{bowie:['New high score. As expected.','Bow before your champion.'],winston:['New high score! Treats for everyone!','I did it! Did you see? I did it!']},
+ done:{bowie:["Not bad. I've seen worse.",'That was adequate. High praise from a cat.'],winston:['We crushed it! Again! Again!',"That was so fun! Let's go again!"]},
+ hit:{bowie:["Hey! That's cold! Rude.","You'll pay for that. After my nap."],winston:['Right in the snout! Do it again!',"Oh, it's on now!"]},
+ disco:{bowie:['Fine. One dance. Under the disco ball.','Watch and learn, pup.'],winston:['Disco! I was born for this!',"Look at me spin! I'm chasing my tail to the beat!"]}};
 const JOKES=[
- [['winston','Hey Bowie, what do ya call a cat on the beach at Christmas?'],['bowie','Sandy Claws. Wicked old joke, kid.']],
- [['bowie',"What's a dog's favorite carol?"],['winston','Bahk the Herald Angels Sing!']],
- [['winston','What do ya call an old snowman?'],['bowie','Watah.']],
- [['bowie',"Why are Christmas trees bad at knittin'?"],['winston',"They keep droppin' their needles!"]],
- [['winston','What did one snowman say to the othah?'],['bowie','Smells like carrots, kid.']],
- [['bowie',"What does a cat say on Christmas mornin'?"],['winston','Meowy Christmas! Fuhgeddaboudit!']]];
+ [['winston','Bowie, what do you call a cat on the beach at Christmas?'],['bowie','Sandy Claws.']],
+ [['bowie',"What's a dog's favorite carol?"],['winston','Bark the Herald Angels Sing!']],
+ [['winston','What do you call an old snowman?'],['bowie','Water.']],
+ [['bowie','Why are Christmas trees bad at knitting?'],['winston','They keep dropping their needles!']],
+ [['winston','What does a cat say on Christmas morning?'],['bowie','Meowy Christmas. Obviously.']],
+ [['bowie','What do dogs say at New Year?'],['winston','Happy Chew Year!']],
+ [['winston','Why did the cat sit on the computer?'],['bowie','To keep an eye on the mouse.']],
+ [['bowie','What do you call a dog in December?'],['winston','A chilly dog!']]];
 const ASK=[
  [/joke|funny|laugh/i,()=>pick(JOKES)],
- [/\b(hi|hello|hey|yo|sup)\b/i,()=>[['winston',"How you doin'?"],['bowie','Hey theah, kid.']]],
+ [/\b(hi|hello|hey|yo|sup)\b/i,()=>[['winston','Hi! Hi! Hello! Hi!'],['bowie','Hello. You may pet me. Once.']]],
  [/who are you|your name|names/i,()=>[['bowie',"I'm Bowie. The talented one."],['winston',"And I'm Winston! The fun one!"]]],
- [/christmas|want|present|gift|santa/i,()=>[['bowie','A box. Just the box. Wicked simple.'],['winston','A ball! And a bagel! And anothah ball!']]],
- [/treat|food|hungry|eat|fish|bone|snack|dinner/i,()=>[['bowie','Fish. Now. Please, kid.'],['winston',"Did ya say food? I'm listenin'!"]]],
- [/danc|move|groove|boogie/i,()=>{setTimeout(()=>{trick(dancers.bowie);setTimeout(()=>trick(dancers.winston),700)},200);return[['bowie',"I'm the bettah dancah. Wicked obvious."],['winston','Ay, I got the moves! Watch!']]}],
- [/boston/i,()=>[['bowie',"Best city in the wahld, kid. Wicked smaht people."],['winston',"It's alright. Not New York, but alright."]]],
- [/new york|nyc|brooklyn|manhattan|bronx|queens/i,()=>[['winston','Greatest city on Earth! Fuhgeddaboudit!'],['bowie','Wicked loud though.']]],
- [/love|cute|good (boy|girl|kitty|pup)|sweet|adorable|pretty|handsome/i,()=>{hearts(dancers.bowie);hearts(dancers.winston);return[['bowie','I know. But thank ya.'],['winston','I love ya too! So much!']]}],
- [/snow|cold|winter/i,()=>[['bowie',"Snow's wicked cold, kid. I'm stayin' in."],['winston',"Snow! I'm gonna eat it all!"]]],
- [/better|best|favou?rite/i,()=>[['winston','Bowie, who is the favorite?'],['bowie','Me. Next question.']]],
- [/sing|song|music|carol/i,()=>[['winston','Jingle bells! Jingle all the way! Ow-oooo!'],['bowie','Please. My eahs, kid.']]],
+ [/walk/i,()=>[['winston','WALK? Did you say walk? Getting my leash!'],['bowie','It is snowing. Enjoy that.']]],
+ [/squirrel/i,()=>[['winston','SQUIRREL? WHERE?'],['bowie',"There's no squirrel. There's never a squirrel."]]],
+ [/\bvet\b/i,()=>[['bowie','We do not say that word in this house.'],['winston','The V-E-T? Hiding now.']]],
+ [/bath/i,()=>[['winston','Not the B-A-T-H!'],['bowie','I clean myself, thank you.']]],
+ [/nap|sleep|tired|bed/i,()=>[['bowie',"Finally, a subject I'm an expert in."],['winston','I nap by the door so I never miss anything!']]],
+ [/laser|red dot|mouse/i,()=>[['bowie','Where is it. Tell me where it is.'],['winston',"Bowie's eyes just went really big."]]],
+ [/christmas|want|present|gift|santa/i,()=>[['bowie','A box. An empty one. Wrapping optional.'],['winston','A ball! And another ball! And a squeaky ball!']]],
+ [/treat|food|hungry|eat|fish|bone|snack|dinner/i,()=>[['bowie','Fish. Now. Please and thank you.'],['winston',"Did you say food? I'm listening with both ears!"]]],
+ [/danc|move|groove|boogie/i,()=>{setTimeout(()=>{trick(dancers.bowie);setTimeout(()=>trick(dancers.winston),700)},200);return[['bowie',"I'm the better dancer. It's not close."],['winston',"I've got moves! Watch my tail!"]]}],
+ [/love|cute|good (boy|girl|dog|cat|kitty|pup)|sweet|adorable|pretty|handsome/i,()=>{hearts(dancers.bowie);hearts(dancers.winston);return[['bowie','I know. Slow blink.'],['winston','I love you too! So much! Times a million!']]}],
+ [/snow|cold|winter/i,()=>[['bowie','Snow is cold, wet and beneath me.'],['winston',"Snow! I'm going to eat all of it!"]]],
+ [/better|best|favou?rite/i,()=>[['winston',"Bowie, who's the favorite?"],['bowie','Me. Next question.']]],
+ [/sing|song|music|carol/i,()=>[['winston','Jingle bells! Awooooo!'],['bowie','Please. My ears.']]],
  [/disco|party/i,()=>{if(!disco)setDisco(true);return[]}],
- [/bye|good ?night|see ya/i,()=>[['winston','Bye! Come back soon! Promise?'],['bowie','Merry Christmas, kid. Don’t be a strangah.']]]];
-const ASK_DEFAULT=[[['bowie',"Wicked interestin'. Anyway."]],[['winston','Huh? Say that again, I was sniffin’ somethin’.']],[['bowie','I’m gonna pretend I heard that, kid.']],[['winston','Totally! I agree! What are we tawkin’ about?']]];
+ [/bye|good ?night|see ya/i,()=>[['winston',"Bye! Come back soon! I'll wait by the door!"],['bowie',"Merry Christmas. Close the door on your way out. Or don't. I'll judge either way."]]]];
+const ASK_DEFAULT=[[['bowie','Interesting. Anyway.']],[['winston','Huh? Sorry, I was sniffing something.']],[['bowie',"I'm going to pretend I heard that."]],[['winston','Totally! I agree! What are we talking about?']],[['bowie',"I've decided to ignore that, with love."]]];
 const pick=a=>{let i;do{i=Math.floor(Math.random()*a.length)}while(a.length>1&&i===a._l);a._l=i;return a[i]};
 let voiceOn=true,chatterOn=true;
 try{const t=JSON.parse(localStorage.getItem('fluff-talk')||'null');if(t){voiceOn=t.v!==false;chatterOn=t.c!==false}}catch(e){}
@@ -932,7 +942,7 @@ function newBlock(){const top=K.blocks[K.blocks.length-1],d=Math.random()<.5?1:-
 function dropBlock(){if(!G.running)return;const top=K.blocks[K.blocks.length-1],c=K.cur,n=K.blocks.length;
  const l=Math.max(c.x-c.w/2,top.x-top.w/2),r=Math.min(c.x+c.w/2,top.x+top.w/2),y=BASEY-(n-1)*BH-BH/2;
  if(r-l<=2){K.falls.push({x:c.x,w:c.w,y,c:c.c,vy:0,rot:0});return crash()}
- if(Math.abs(c.x-top.x)<6){c.x=top.x;K.combo++;K.score+=2;K.msg=G.who==='bowie'?'Purrfect!':'Perfecto!';K.msgT=1;if(K.combo>2)c.w=Math.min(c.w+10,K.blocks[0].w);fx('ding')}
+ if(Math.abs(c.x-top.x)<6){c.x=top.x;K.combo++;K.score+=2;K.msg=G.who==='bowie'?'Purrfect!':'Pawfect!';K.msgT=1;if(K.combo>2)c.w=Math.min(c.w+10,K.blocks[0].w);fx('ding')}
  else{K.combo=0;K.score+=1;const cut=c.x<top.x?{x:(c.x-c.w/2+l)/2,w:l-(c.x-c.w/2)}:{x:(r+c.x+c.w/2)/2,w:c.x+c.w/2-r};
   K.falls.push({...cut,y,c:c.c,vy:0,rot:0});c.x=(l+r)/2;c.w=r-l;fx('whoosh')}
  K.blocks.push({x:c.x,w:c.w,c:c.c});newBlock()}
@@ -997,7 +1007,7 @@ mem.addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b||!G.runni
  b.classList.add('up');M.open.push(b);fx('whoosh');
  if(M.open.length===2){M.moves++;const[a,c]=M.open,fa=M.deck[a.dataset.i],fc=M.deck[c.dataset.i];
   if(fa===fc){a.classList.add('got');c.classList.add('got');M.open=[];M.done++;fx('ding');
-   if(fa==='bowie'||fa==='winston')chat([[fa,fa==='bowie'?'Ya found me, kid. Wicked smaht.':'Ya found me! Fuhgeddaboudit!']],false);
+   if(fa==='bowie'||fa==='winston')chat([[fa,fa==='bowie'?'You found me. Took you long enough.':'You found me! Best game ever!']],false);
    if(M.done===8){clearInterval(memTimer);setTimeout(crash,500)}}
   else{M.lock=true;setTimeout(()=>{a.classList.remove('up');c.classList.remove('up');M.open=[];M.lock=false},800)}}
  memHud()});
@@ -1079,10 +1089,10 @@ function confetti(x,y){for(let i=0;i<26;i++){const c=document.createElement('i')
  c.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${(Math.random()-.5)*260}px,${-80-Math.random()*160}px) rotate(${Math.random()*720}deg)`,opacity:1,offset:.5},{transform:`translate(${(Math.random()-.5)*320}px,${60+Math.random()*80}px) rotate(${Math.random()*1080}deg)`,opacity:0}],{duration:1600,easing:'ease-out'}).onfinish=()=>c.remove()}}
 const SURPRISE=[
  ()=>{forceNext=true;chat(pick(JOKES))},
- ()=>{tally.bowie++;tally.winston++;showTally();hearts(dancers.bowie);hearts(dancers.winston);forceNext=true;chat([['winston','Treats fah both of us! Fuhgeddaboudit!'],['bowie','Finally. Wicked overdue.']])},
+ ()=>{tally.bowie++;tally.winston++;showTally();hearts(dancers.bowie);hearts(dancers.winston);forceNext=true;chat([['winston','Treats for both of us!'],['bowie','Finally. Long overdue.']])},
  ()=>{$('#hats').click()},
- ()=>{trick(dancers.bowie);setTimeout(()=>trick(dancers.winston),600);forceNext=true;chat([['winston','Dance-off! Right heah, right now!'],['bowie',"You're on, kid."]])},
- ()=>{$('#flurry').click();forceNext=true;chat([['bowie','More snow? Wicked.'],['winston','Snow day! No school! Wait, I don’t go to school!']])}];
+ ()=>{trick(dancers.bowie);setTimeout(()=>trick(dancers.winston),600);forceNext=true;chat([['winston','Dance-off! Right here, right now!'],['bowie',"You're on, pup."]])},
+ ()=>{$('#flurry').click();forceNext=true;chat([['bowie','More snow. Thrilling.'],['winston','Snow day! No school! Wait, I don’t go to school!']])}];
 gifts.onclick=e=>{const b=e.target.closest('.gift');if(!b||b.classList.contains('open'))return;b.classList.add('open');fx('ding');
  const r=b.getBoundingClientRect(),s=stage.getBoundingClientRect();confetti(r.left-s.left+r.width/2,r.top-s.top);
  pick(SURPRISE)();setTimeout(()=>b.classList.remove('open'),12000)};
@@ -1090,19 +1100,19 @@ gifts.onclick=e=>{const b=e.target.closest('.gift');if(!b||b.classList.contains(
 /* ---------- stocking surprises ---------- */
 const STK={
  bowie:[
-  ['mouse','<svg viewBox="0 0 40 40"><path d="M6 26c2-10 18-14 26-4" fill="none"/><ellipse cx="20" cy="24" rx="13" ry="8" fill="#9aa0ab"/><circle cx="29" cy="18" r="5" fill="#9aa0ab"/><circle cx="29" cy="17" r="2.5" fill="#f2a9b4"/><circle cx="32" cy="22" r="1.4" fill="#222"/><path d="M7 25 Q0 22 3 14" stroke="#f2a9b4" stroke-width="2" fill="none"/></svg>',"A catnip mouse! Wicked good, kid."],
-  ['yarn','<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#d7263d"/><path d="M8 14q12 6 24-2M7 22q14 6 26-4M10 29q10 2 20-8M14 8q4 14 0 26" stroke="#9c0c24" stroke-width="2" fill="none"/><path d="M33 26q6 6 2 10" stroke="#d7263d" stroke-width="2" fill="none"/></svg>',"Yahn! I'm gonna destroy this. Wicked fun."],
-  ['fish',TREAT.fish,'A whole fish. Santa really gets me, kid.'],
-  ['box','<svg viewBox="0 0 40 40"><path d="M6 14h28v20H6z" fill="#c49a62"/><path d="M6 14l-3-7h14l3 7M34 14l3-7H23l-3 7" fill="#d8b07a"/><path d="M6 20h28" stroke="#a87e48" stroke-width="2"/></svg>','A box! Bettah than any present. Wicked perfect.'],
-  ['bell','<svg viewBox="0 0 40 40"><path d="M20 6c-8 0-11 8-11 15l-4 7h30l-4-7c0-7-3-15-11-15z" fill="#f2c14e" stroke="#c9952a" stroke-width="2"/><circle cx="20" cy="31" r="3.5" fill="#c9952a"/><path d="M14 4q6-4 12 0" stroke="#b80f2a" stroke-width="3" fill="none"/></svg>','A golden bell. Wicked fancy. Don’t tell Winston.'],
-  ['coal','<svg viewBox="0 0 40 40"><path d="M8 18l9-9 14 3 4 13-10 9-14-3z" fill="#1b1b1f"/><path d="M14 16l6-3" stroke="#555" stroke-width="2"/></svg>',[["bowie","Coal?! Winston, this was you."],["winston","Fuhgeddaboudit! It wasn’t me! Probably."]]]],
+  ['mouse','<svg viewBox="0 0 40 40"><path d="M6 26c2-10 18-14 26-4" fill="none"/><ellipse cx="20" cy="24" rx="13" ry="8" fill="#9aa0ab"/><circle cx="29" cy="18" r="5" fill="#9aa0ab"/><circle cx="29" cy="17" r="2.5" fill="#f2a9b4"/><circle cx="32" cy="22" r="1.4" fill="#222"/><path d="M7 25 Q0 22 3 14" stroke="#f2a9b4" stroke-width="2" fill="none"/></svg>',"A catnip mouse! It's going under the fridge immediately."],
+  ['yarn','<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#d7263d"/><path d="M8 14q12 6 24-2M7 22q14 6 26-4M10 29q10 2 20-8M14 8q4 14 0 26" stroke="#9c0c24" stroke-width="2" fill="none"/><path d="M33 26q6 6 2 10" stroke="#d7263d" stroke-width="2" fill="none"/></svg>',"Yarn. This will be all over the house by morning."],
+  ['fish',TREAT.fish,'A whole fish. Santa understands me.'],
+  ['box','<svg viewBox="0 0 40 40"><path d="M6 14h28v20H6z" fill="#c49a62"/><path d="M6 14l-3-7h14l3 7M34 14l3-7H23l-3 7" fill="#d8b07a"/><path d="M6 20h28" stroke="#a87e48" stroke-width="2"/></svg>','A box! Better than whatever came in it.'],
+  ['bell','<svg viewBox="0 0 40 40"><path d="M20 6c-8 0-11 8-11 15l-4 7h30l-4-7c0-7-3-15-11-15z" fill="#f2c14e" stroke="#c9952a" stroke-width="2"/><circle cx="20" cy="31" r="3.5" fill="#c9952a"/><path d="M14 4q6-4 12 0" stroke="#b80f2a" stroke-width="3" fill="none"/></svg>','A golden bell. Fancy. Don’t tell Winston.'],
+  ['coal','<svg viewBox="0 0 40 40"><path d="M8 18l9-9 14 3 4 13-10 9-14-3z" fill="#1b1b1f"/><path d="M14 16l6-3" stroke="#555" stroke-width="2"/></svg>',[["bowie","Coal?! Winston, this was you."],["winston","It wasn’t me! Probably."]]]],
  winston:[
   ['ball','<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#c8e63c"/><path d="M8 12q10 8 0 18M32 12q-10 8 0 18" stroke="#fff" stroke-width="2.5" fill="none"/></svg>','A tennis ball! Throw it! Throw it! THROW IT!'],
-  ['bone',TREAT.bone,"A bone! Best stockin' evah!"],
-  ['duck','<svg viewBox="0 0 40 40"><ellipse cx="18" cy="26" rx="14" ry="9" fill="#ffd23c"/><circle cx="27" cy="14" r="7" fill="#ffd23c"/><path d="M33 14l6 2-6 2z" fill="#ff8a2a"/><circle cx="29" cy="12" r="1.5" fill="#222"/></svg>','A squeaky duck! Squeak squeak! Ya hear that?'],
-  ['pizza','<svg viewBox="0 0 40 40"><path d="M4 8h32L20 36z" fill="#f6c46a"/><path d="M4 8h32" stroke="#c98a3a" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="15" r="3" fill="#c8302a"/><circle cx="24" cy="14" r="3" fill="#c8302a"/><circle cx="20" cy="24" r="2.6" fill="#c8302a"/></svg>','A slice! New York style! Fuhgeddaboudit!'],
-  ['bagel','<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#c98a3a"/><circle cx="20" cy="20" r="5" fill="#fbf6ea"/><g fill="#fff"><circle cx="12" cy="14" r="1"/><circle cx="26" cy="12" r="1"/><circle cx="28" cy="24" r="1"/><circle cx="14" cy="27" r="1"/></g></svg>',"A bagel! Everything seasonin'! I'm home!"],
-  ['coal','<svg viewBox="0 0 40 40"><path d="M8 18l9-9 14 3 4 13-10 9-14-3z" fill="#1b1b1f"/><path d="M14 16l6-3" stroke="#555" stroke-width="2"/></svg>',[["winston","Coal?! Bowie, ya did this!"],["bowie","Prove it, kid."]]]]};
+  ['bone',TREAT.bone,"A bone! Best stocking ever! I'm burying it in the couch."],
+  ['duck','<svg viewBox="0 0 40 40"><ellipse cx="18" cy="26" rx="14" ry="9" fill="#ffd23c"/><circle cx="27" cy="14" r="7" fill="#ffd23c"/><path d="M33 14l6 2-6 2z" fill="#ff8a2a"/><circle cx="29" cy="12" r="1.5" fill="#222"/></svg>','A squeaky duck! Squeak squeak! Did you hear that?'],
+  ['pizza','<svg viewBox="0 0 40 40"><path d="M4 8h32L20 36z" fill="#f6c46a"/><path d="M4 8h32" stroke="#c98a3a" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="15" r="3" fill="#c8302a"/><circle cx="24" cy="14" r="3" fill="#c8302a"/><circle cx="20" cy="24" r="2.6" fill="#c8302a"/></svg>','A slice of pizza! Santa knows me so well!'],
+  ['slipper','<svg viewBox="0 0 40 40"><path d="M6 26c0-8 8-12 16-10l12 4c4 2 4 10-2 12H10c-3 0-4-3-4-6z" fill="#5b7fd1"/><path d="M18 16c4-2 10 0 14 4l-4 6c-4-2-8-4-12-2z" fill="#fbf8f1"/></svg>',"Your slipper! I'll keep it safe. In my mouth."],
+  ['coal','<svg viewBox="0 0 40 40"><path d="M8 18l9-9 14 3 4 13-10 9-14-3z" fill="#1b1b1f"/><path d="M14 16l6-3" stroke="#555" stroke-width="2"/></svg>',[["winston","Coal?! Bowie, you did this!"],["bowie","Prove it."]]]]};
 const STK_TOTAL=STK.bowie.length+STK.winston.length;
 let found=[];try{found=JSON.parse(localStorage.getItem('fluff-stk')||'[]')||[]}catch(e){}
 function showFound(){const n=found.length;$('#stkFound').textContent=n>=STK_TOTAL?`Stocking surprises: all ${STK_TOTAL} found!`:`Stocking surprises found: ${n} of ${STK_TOTAL}`}
@@ -1119,7 +1129,7 @@ function openStocking(who,el){
  if(item[0]!=='coal')hearts(dancers[who]);
  if(isNew&&found.length===STK_TOTAL)setTimeout(()=>{confetti(s.width/2,s.height*.4);confetti(s.width*.3,s.height*.5);confetti(s.width*.7,s.height*.5);
   Object.values(dancers).forEach(d=>{d.hat=3;dress(d)});forceNext=true;
-  chat([['winston','Ya found every surprise! Crowns fah everybody!'],['bowie','Wicked impressive, kid. You’re officially royalty.']])},2600)}
+  chat([['winston','You found every surprise! Crowns for everyone!'],['bowie','Impressive. You’re officially royalty. Second to me.']])},2600)}
 document.querySelectorAll('.stk').forEach(el=>{
  el.addEventListener('pointerdown',e=>{e.stopPropagation();openStocking(el.dataset.who,el)});
  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openStocking(el.dataset.who,el)}})});
@@ -1173,7 +1183,7 @@ function runIntro(after){introDone=after;
   return{left:x+'%',top:y+'%',rotate:ang+'deg',offset:offs[i]}}),{duration:D,easing:'linear',fill:'forwards'});
  CITIES.forEach((c,i)=>introTimers.push(setTimeout(()=>{$('#city'+i).classList.add('lit');fx('ding');
   if(i===1)icap.textContent='Flying across Georgia…';if(i===5)icap.textContent='Next stop: your house!'},offs[i+1]*D)));
- introTimers.push(setTimeout(()=>chat([['winston','Hold on tight, Bowie! Next stop, Atlanta!'],['bowie','I did not agree to this, kid. Wicked high up heah.']],false),600));
+ introTimers.push(setTimeout(()=>chat([['winston','Hold on tight, Bowie! Next stop, Atlanta!'],['bowie','I did not agree to this. Cats do not fly.']],false),600));
  introTimers.push(setTimeout(endIntro,D+400));
  const mr=()=>gamap.getBoundingClientRect();
  sparkT=setInterval(()=>{const r=sleigh.getBoundingClientRect(),m=mr(),s=document.createElement('i');s.className='spk';
@@ -1190,7 +1200,7 @@ function openCard(){if(opened)return;opened=true;unlockVoice();
  card.classList.add('open');msg.textContent='';
  if(SONGS[0].url)start();else ready.then(()=>{$('#play').textContent='Play music'});
  setTimeout(()=>{card.classList.add('gone');runIntro(()=>{document.body.style.overflow='';window.cardOpened=true;
-  setTimeout(()=>chat([['winston',`Merry Christmas${toName?', '+toName:''}! We made ya a cahd!`],['bowie',"Oh. You're heah. Merry Christmas, I suppose, kid."]]),700)})},reduce?200:1900)}
+  setTimeout(()=>chat([['winston',`Merry Christmas${toName?', '+toName:''}! We made you a card!`],['bowie',"Oh. You're here. Merry Christmas, I suppose."]]),700)})},reduce?200:1900)}
 cover.addEventListener('click',openCard);
 cover.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard()}});
 document.body.style.overflow='hidden';
