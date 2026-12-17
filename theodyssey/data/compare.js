@@ -1,0 +1,146 @@
+/* Theodyssey: coded positions for comparison.
+   Each tradition gets one code per topic, describing its official or majority teaching.
+   Coding is a simplification: many churches contain a range of views (see each profile). */
+window.CMP_TRADS = ["coe","oo","eo","rc","oldcath","luth","reformed","angl","menno","baptist","quaker","meth","pent","oneness","sda","coc","jw","lds","uu"];
+window.DOCS = [
+ {id:"god", q:"Nature of God", o:{
+   nic:"Trinity as defined at Nicaea and Constantinople",
+   one:"Oneness: one God who manifests as Father, Son and Spirit",
+   ghd:"Godhead of three distinct beings",
+   uni:"God is one person; the Son is a created being",
+   var:"No required doctrine; views vary"}},
+ {id:"chr", q:"Christ’s natures", o:{
+   chal:"One person in two natures (Chalcedon, 451)",
+   mia:"One united divine-human nature (Miaphysite)",
+   coe:"Two natures and two qnome in one person (East Syriac)",
+   inc:"Jesus is the one God incarnate",
+   lds:"Divine Son, a being distinct from the Father",
+   cre:"First creation of God, not God Almighty",
+   var:"No required doctrine; views vary"}},
+ {id:"auth", q:"Source of authority", o:{
+   mag:"Scripture and Tradition, interpreted by the Magisterium",
+   tra:"Scripture within Holy Tradition and the councils",
+   sola:"Scripture alone as final authority",
+   prima:"Scripture first, with tradition, reason (and experience)",
+   light:"The Inward Light, with Scripture",
+   gb:"The Bible as explained by a central governing body",
+   add:"Bible plus additional scriptures and living prophets",
+   reas:"Reason, conscience and many sources"}},
+ {id:"sal", q:"How salvation is received", o:{
+   theo:"Grace with human cooperation, leading to theosis",
+   cath:"Grace through faith and sacraments, with inner renewal",
+   fid:"Justification by grace through faith alone",
+   bapt:"Faith expressed in repentance and baptism",
+   cov:"Christ’s Atonement plus ordinances and covenants",
+   ran:"Faith in Christ’s ransom with obedience",
+   var:"No required doctrine; views vary"}},
+ {id:"grace", q:"Grace and free will", o:{
+   syn:"Free will cooperates with grace (synergy)",
+   elect:"Unconditional election (Reformed predestination)",
+   single:"Election to salvation; no predestination to damnation",
+   arm:"Prevenient grace enables a free response (Arminian)",
+   agency:"Moral agency; individuals choose obedience",
+   var:"Several views held"}},
+ {id:"bap", q:"Baptism", o:{
+   inf:"Infants and adults; baptism regenerates",
+   cov:"Infants and adults; sign of the covenant",
+   bel:"Believers only, by immersion, as an ordinance",
+   belr:"Believers only, by immersion, for forgiveness of sins",
+   pour:"Believers only, usually by pouring",
+   jn:"Believers, by immersion, in Jesus’ name",
+   eight:"From age eight, by priesthood authority; also for the dead",
+   none:"No outward water baptism, or optional"}},
+ {id:"euch", q:"The Eucharist or Lord’s Supper", o:{
+   trans:"Transubstantiation",
+   myst:"Real change, affirmed as a mystery",
+   union:"Real presence ‘in, with and under’ (sacramental union)",
+   spir:"Real spiritual presence received by faith",
+   mem:"Memorial ordinance",
+   annual:"Annual Memorial; only the ‘anointed’ partake",
+   lds:"Weekly sacrament of bread and water renewing covenants",
+   none:"No outward rite"}},
+ {id:"sacr", q:"Number of sacraments", o:{
+   seven:"Seven sacraments (mysteries)",
+   two:"Two sacraments of the Gospel",
+   ord:"Ordinances rather than sacraments",
+   lds:"Saving ordinances performed by priesthood",
+   none:"None"}},
+ {id:"pol", q:"Church government", o:{
+   papal:"Bishops, with papal primacy",
+   auto:"Bishops in self-governing (autocephalous) churches",
+   epis:"Bishops within synods or conferences",
+   pres:"Elders and synods (presbyterian)",
+   cong:"Congregational: each local church self-governing",
+   meet:"Meetings seeking unity; no clergy",
+   cent:"Centralized leadership"}},
+ {id:"mary", q:"Mary and the saints", o:{
+   ven:"Veneration and invocation of Mary and saints",
+   dog:"Veneration, with Marian dogmas (1854, 1950)",
+   hon:"Honored; saints not invoked",
+   var:"No defined position"}},
+ {id:"after", q:"State after death", o:{
+   purg:"Purgatory before heaven",
+   pray:"Prayers for the dead; no defined purgatory",
+   heav:"Heaven or hell; no intermediate purification",
+   sleep:"Unconscious until resurrection; wicked annihilated",
+   glory:"Spirit world, then three degrees of glory",
+   var:"No required doctrine; views vary"}},
+ {id:"women", q:"Ordination of women", o:{
+   no:"Not ordained to the priesthood or pastorate",
+   mix:"Ordained in some member churches, not others",
+   yes:"Ordained",
+   na:"No ordained clergy; equal ministry"}},
+ {id:"creed", q:"Councils and creeds", o:{
+   c21:"21 councils, including the 7 ecumenical councils",
+   c7:"Seven ecumenical councils",
+   c3:"Three ecumenical councils",
+   c2:"Two ecumenical councils",
+   creeds:"Early creeds accepted; confessions of the tradition",
+   nonc:"Non-creedal",
+   rej:"Post-apostolic creeds viewed as departures"}}
+];
+/* order of codes follows DOCS: god, chr, auth, sal, grace, bap, euch, sacr, pol, mary, after, women, creed */
+window.POS = {
+ coe:      ["nic","coe","tra","theo","syn","inf","myst","seven","auto","ven","pray","no","c2"],
+ oo:       ["nic","mia","tra","theo","syn","inf","myst","seven","auto","ven","pray","no","c3"],
+ eo:       ["nic","chal","tra","theo","syn","inf","myst","seven","auto","ven","pray","no","c7"],
+ rc:       ["nic","chal","mag","cath","syn","inf","trans","seven","papal","dog","purg","no","c21"],
+ oldcath:  ["nic","chal","tra","cath","syn","inf","myst","seven","epis","ven","pray","yes","c7"],
+ luth:     ["nic","chal","sola","fid","single","inf","union","two","epis","hon","heav","mix","creeds"],
+ reformed: ["nic","chal","sola","fid","elect","cov","spir","two","pres","hon","heav","mix","creeds"],
+ angl:     ["nic","chal","prima","fid","var","inf","spir","two","epis","var","pray","mix","creeds"],
+ menno:    ["nic","chal","sola","fid","syn","pour","mem","ord","cong","hon","heav","mix","nonc"],
+ baptist:  ["nic","chal","sola","fid","var","bel","mem","ord","cong","hon","heav","mix","nonc"],
+ quaker:   ["var","var","light","var","var","none","none","none","meet","var","var","na","nonc"],
+ meth:     ["nic","chal","prima","fid","arm","cov","spir","two","epis","hon","heav","yes","creeds"],
+ pent:     ["nic","chal","sola","fid","arm","bel","mem","ord","cong","hon","heav","mix","nonc"],
+ oneness:  ["one","inc","sola","bapt","arm","jn","mem","ord","cong","hon","heav","mix","nonc"],
+ sda:      ["nic","chal","sola","fid","arm","bel","mem","ord","cent","hon","sleep","mix","nonc"],
+ coc:      ["nic","chal","sola","bapt","arm","belr","mem","ord","cong","hon","heav","mix","nonc"],
+ jw:       ["uni","cre","gb","ran","agency","bel","annual","ord","cent","hon","sleep","no","rej"],
+ lds:      ["ghd","lds","add","cov","agency","eight","lds","lds","cent","hon","glory","no","rej"],
+ uu:       ["var","var","reas","var","var","none","none","none","cong","var","var","yes","nonc"]
+};
+/* Notes shown beside a coded position where the code alone could mislead. Key: tradition.topic */
+window.POS_NOTE = {
+ "angl.grace":"Article XVII affirms predestination to life; Anglicans range from Reformed to Arminian.",
+ "angl.mary":"Practice ranges from Anglo-Catholic invocation of saints to Evangelical avoidance.",
+ "angl.euch":"Views range from real objective presence to spiritual presence.",
+ "baptist.grace":"Calvinist (Particular) and Arminian (General, Free Will) Baptists coexist.",
+ "coe.mary":"Mary is traditionally called ‘Mother of Christ’ rather than ‘Mother of God’.",
+ "coe.sacr":"The East Syriac list includes the Holy Leaven and the sign of the cross.",
+ "sda.auth":"Ellen G. White’s writings are regarded as inspired but subordinate to the Bible.",
+ "sda.god":"Affirmed in the Fundamental Beliefs; many early Adventists were antitrinitarian.",
+ "sda.pol":"Representative General Conference structure.",
+ "jw.auth":"Witnesses describe the Bible as their sole authority, explained by the Governing Body.",
+ "lds.pol":"First Presidency and Quorum of the Twelve Apostles.",
+ "quaker.god":"Programmed and evangelical Friends are generally Trinitarian; liberal meetings hold diverse views.",
+ "menno.grace":"Anabaptists generally affirm free will responding to grace.",
+ "oldcath.sal":"Close to Catholic teaching while rejecting papal dogmas of 1870.",
+ "luth.women":"Most LWF churches ordain women; the Missouri Synod and some others do not.",
+ "reformed.women":"Many Reformed churches ordain women; conservative Presbyterian bodies do not.",
+ "pent.women":"Many Pentecostal churches license or ordain women; some restrict senior pastorates.",
+ "coc.women":"Churches of Christ generally limit elders and preaching to men.",
+ "lds.women":"Women do not hold priesthood office but lead organizations and officiate in some temple ordinances.",
+ "uu.god":"Members include theists, humanists, atheists and others."
+};
