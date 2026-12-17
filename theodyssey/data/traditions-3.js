@@ -72,7 +72,7 @@ TRAD.push(
     ["1553","Execution of Michael Servetus in Geneva for anti-Trinitarian views."],
     ["1560","Scottish Reformation; Scots Confession."],
     ["1563","Heidelberg Catechism."],
-    ["1572","St Bartholomew’s Day massacre of Huguenots in France."],
+    ["1572","St. Bartholomew’s Day massacre of Huguenots in France."],
     ["1618–1619","Synod of Dort."],
     ["1646","Westminster Confession of Faith."],
     ["1685","Revocation of the Edict of Nantes; Huguenot exile."],

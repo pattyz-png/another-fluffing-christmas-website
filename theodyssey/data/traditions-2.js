@@ -14,7 +14,7 @@ TRAD.push(
     ["Sacraments","Seven: baptism, confirmation, Eucharist, penance (reconciliation), anointing of the sick, holy orders and matrimony. In the Eucharist the substance of bread and wine becomes the body and blood of Christ (transubstantiation, defined at Lateran IV, 1215, and Trent), and the Mass makes present Christ’s one sacrifice."],
     ["Mary and saints","Mary is venerated as Mother of God; the Immaculate Conception (1854) and Assumption (1950) are dogmas. Saints are venerated and asked for intercession; canonization is a formal process."],
     ["Church","Hierarchical, with the pope, bishops (in apostolic succession), priests and deacons. Priesthood is reserved to men; Latin-rite priests are normally celibate, while Eastern Catholic churches allow married priests."],
-    ["Last things","Particular judgment at death; heaven, hell, and purgatory as a state of purification for those who die in grace but imperfectly purified. Prayers and Masses for the dead; indulgences."]
+    ["Last things","Particular judgment at death; heaven, hell, and purgatory as a state of purification for those who die in God’s grace but are not yet fully purified. Prayers and Masses for the dead; indulgences."]
   ],
   h:[
     ["1073–1085","Pope Gregory VII and the Gregorian Reform; Investiture Controversy."],
@@ -41,7 +41,7 @@ TRAD.push(
   id:"easterncath", n:"Eastern Catholic churches", f:"cath", p:"rc", s:1595, e:null, d:"1182 (Maronites) / 1595 (Union of Brest) – present", i:"keyscross",
   aka:"Uniate churches (older term, now often considered pejorative); Greek Catholic, Maronite, Chaldean, Syro-Malabar and others",
   sh:"Twenty-three self-governing churches with Eastern liturgies that are in full communion with the pope.",
-  ov:"Eastern Catholic churches keep the liturgical, theological and canonical traditions of Eastern Christianity (Byzantine, Alexandrian, Antiochene, Armenian and East Syriac) while recognizing the authority of the bishop of Rome. Most arose from unions between parts of Orthodox, Oriental Orthodox or East Syriac churches and Rome: the Union of Brest (1595–1596) formed the Ruthenian (Ukrainian and Belarusian) Greek Catholic Church; the Chaldean Catholic Church grew out of the union of 1552; the Melkite church out of a 1724 division in Antioch; and the Syro-Malabar Church in India out of Portuguese-era contacts with the St Thomas Christians. The Maronite Church of Lebanon holds that it was never out of communion with Rome. These unions remain a point of tension in Catholic–Orthodox relations; the Balamand Declaration (1993) rejected ‘uniatism’ as a future method of union.",
+  ov:"Eastern Catholic churches keep the liturgical, theological and canonical traditions of Eastern Christianity (Byzantine, Alexandrian, Antiochene, Armenian and East Syriac) while recognizing the authority of the bishop of Rome. Most arose from unions between parts of Orthodox, Oriental Orthodox or East Syriac churches and Rome: the Union of Brest (1595–1596) formed the Ruthenian (Ukrainian and Belarusian) Greek Catholic Church; the Chaldean Catholic Church grew out of the union of 1552; the Melkite church out of a 1724 division in Antioch; and the Syro-Malabar Church in India out of Portuguese-era contacts with the St. Thomas Christians. The Maronite Church of Lebanon holds that it was never out of communion with Rome. These unions remain a point of tension in Catholic–Orthodox relations; the Balamand Declaration (1993) rejected ‘uniatism’ as a future method of union.",
   b:[
     ["Doctrine","Catholic doctrine, including papal primacy, expressed in Eastern theological language. Several churches do not add the filioque to the creed in their liturgy."],
     ["Practice","Eastern liturgies, calendars and fasting rules; infants receive baptism, chrismation and communion together."],
@@ -90,7 +90,7 @@ TRAD.push(
   sh:"A medieval lay preaching movement that joined the Reformed Protestant tradition in 1532 and survives in Italy and South America.",
   ov:"Around 1173 Valdes (later called Peter Waldo), a merchant of Lyon, gave away his property and began preaching voluntary poverty, using vernacular translations of the Gospels. When the movement continued preaching without clerical authorization, it was condemned in 1184. Waldensians survived persecution in the Alpine valleys of Piedmont and Dauphiné and elsewhere. At the Synod of Chanforan (1532) they adopted Reformed theology. They suffered further massacres, notably the ‘Piedmont Easter’ of 1655, before receiving civil rights in 1848. In 1975 they united with the Italian Methodists.",
   b:[
-    ["Original movement","Apostolic poverty, lay (including women’s) preaching, rejection of oaths, purgatory and prayers for the dead, and of sacraments administered by unworthy priests (in some branches)."],
+    ["Original movement","Apostolic poverty; lay (including women’s) preaching; rejection of oaths, of purgatory and prayers for the dead and, in some branches, of sacraments administered by unworthy priests."],
     ["Since 1532","Reformed Protestant theology: the authority of Scripture, justification by faith, two sacraments."],
     ["Today","A Protestant church active in social work, with women ordained since 1967; the motto Lux lucet in tenebris (‘the light shines in the darkness’)."]
   ],
@@ -188,7 +188,7 @@ TRAD.push(
     ["1722","Herrnhut founded on Zinzendorf’s estate."],
     ["1727","Renewal of 13 August."],
     ["1731","First Daily Texts (Losungen) published; still issued every year."],
-    ["1732","First missionaries sail to St Thomas in the Caribbean."],
+    ["1732","First missionaries sail to St. Thomas in the Caribbean."],
     ["1738","Moravian Peter Böhler influences John Wesley."]
   ],
   pr:"Lovefeasts, the annual Daily Texts, a strong hymn and music tradition, Easter sunrise services; episcopal ordination with synodal governance.",

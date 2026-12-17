@@ -113,7 +113,7 @@ TRAD.push(
     ["1925","Scopes Trial in Dayton, Tennessee."],
     ["1978","Chicago Statement on Biblical Inerrancy."]
   ],
-  pr:"Preaching-centered worship; Bible institutes; often King James Version use in some groups.",
+  pr:"Preaching-centered worship; Bible institutes; exclusive use of the King James Version in some groups.",
   ad:"Not separately counted.",
   fig:["moody"],
   src:"G. Marsden, Fundamentalism and American Culture (2nd ed. 2006)."
@@ -317,7 +317,7 @@ TRAD.push(
   id:"disciples", n:"Christian Church (Disciples of Christ)", f:"rest", p:"stonecamp", s:1906, e:null, d:"1906 – present", i:"chalicex",
   aka:"Disciples",
   sh:"The mainline, ecumenical branch of the Stone–Campbell movement.",
-  ov:"The Disciples of Christ developed as the progressive wing of the Restoration Movement, accepting instrumental music and cooperative missionary societies. In 1968 it restructured as a denomination. It is active in ecumenism and in full communion with the United Church of Christ since 1989. In 2005 Sharon Watkins became the first woman to lead a mainline U.S. denomination.",
+  ov:"The Disciples of Christ developed as the progressive wing of the Restoration Movement, accepting instrumental music and cooperative missionary societies. In 1968 it restructured as a denomination. It is active in ecumenism and has been in full communion with the United Church of Christ since 1989. In 2005 Sharon Watkins became the first woman to lead a mainline U.S. denomination.",
   b:[
     ["Doctrine","Non-creedal; members confess Jesus as the Christ; openness to diverse interpretations."],
     ["Communion","An open table every Sunday."],
@@ -327,7 +327,7 @@ TRAD.push(
     ["1968","Restructure as a denomination."],
     ["1989","Full communion with the United Church of Christ."]
   ],
-  pr:"Weekly communion led by lay elders; the chalice with a St Andrew’s cross is the symbol.",
+  pr:"Weekly communion led by lay elders; the chalice with a St. Andrew’s cross is the symbol.",
   ad:"A few hundred thousand members in the United States and Canada.",
   fig:["acampbell"],
   src:"M. Toulouse, Joined in Discipleship (1997)."
